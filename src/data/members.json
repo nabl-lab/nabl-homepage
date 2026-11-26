@@ -21,7 +21,9 @@
         "slug": "biomedicine-nano-cluster",
         "code": "N",
         "category": "Theme",
-        "publish": true
+        "publish": true,
+
+        "keywords": []
       },
       {
         "title": "Aging Tech & Chronobiology",
@@ -29,7 +31,9 @@
         "slug": "aging-chronobiology",
         "code": "A",
         "category": "Theme",
-        "publish": false
+        "publish": false,
+
+        "keywords": []
       }
     ],
     "degrees": [],
@@ -67,7 +71,9 @@
         "slug": "synthetic-biology",
         "code": "",
         "category": "Scope",
-        "publish": true
+        "publish": true,
+
+        "keywords": []
       }
     ],
     "degrees": [],
@@ -106,7 +112,9 @@
         "slug": "",
         "code": "L",
         "category": "Theme",
-        "publish": true
+        "publish": true,
+
+        "keywords": []
       }
     ],
     "degrees": [],
