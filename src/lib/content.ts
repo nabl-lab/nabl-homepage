@@ -15,7 +15,7 @@ import patentsData from "../data/patents.json";
 import awardsData from "../data/awards.json";
 import newsData from "../data/news.json";
 import researchData from "../data/research.json";
-import etcData from "../data/achievements-etc.json";
+import etcData from "../data/achievements-etc";
 import type {
   Member,
   Publication,
@@ -24,7 +24,6 @@ import type {
   NewsItem,
   ResearchArea,
   ResearchProject,
-  EtcItem,
   Resource,
   SiteContentEntry,
   PiEntry,
@@ -117,10 +116,9 @@ export const news = completeNews(pick("news", notion?.news, newsData as NewsItem
 export const resources = completeResources(
   pick("resources", notion?.resources, [] as Resource[]),
 );
-// TODO: Notion 미연동 — 이 목록만 src/data/achievements-etc.json 더미 데이터를 쓴다.
-// 대응 Notion DB 가 없어서 실데이터로 바뀌지 않는다. Etc 페이지를 없애거나
-// Notion 에 DB 를 만들어 연결할지 결정이 필요하다 (실데이터로 착각하지 말 것).
-export const achievementsEtc = completeEtc(etcData as EtcItem[]);
+// Notion 미연동 — 이 목록만 src/data/achievements-etc.ts 를 쓴다 (지금은 빈 배열).
+// 대응 Notion DB 가 없다. 비어 있으면 Etc 페이지에 "준비 중" 안내가 나온다.
+export const achievementsEtc = completeEtc(etcData);
 export const researchAreas = completeResearch(
   pick("research", notion?.researchAreas, researchData.areas as ResearchArea[]),
 );

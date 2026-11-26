@@ -1,9 +1,11 @@
 ---
 // 기타 성과 (/achievements/etc · /ko/achievements/etc). 초청강연·저서·언론 등. 연도별 그룹.
+// 데이터는 src/data/achievements-etc.ts (지금은 비어 있음 → "준비 중" 안내).
 import BaseLayout from "../../../layouts/base-layout.astro";
 import PageHeader from "../../../components/page-header.astro";
 import Section from "../../../components/section.astro";
 import YearGroup from "../../../components/year-group.astro";
+import EmptyState from "../../../components/empty-state.astro";
 import { achievementsEtc, groupByYear, localizedText } from "../../../lib/content";
 import {
   pageLocale,
@@ -22,6 +24,7 @@ const groups = groupByYear(achievementsEtc);
   <PageHeader title={t("nav.achievements.etc")} />
 
   <Section>
+    {groups.length === 0 && <EmptyState lang={lang} message={t("etc.empty")} />}
     <div class="flex flex-col gap-2">
       {
         groups.map((group) => (

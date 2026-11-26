@@ -12,7 +12,7 @@
 | --- | --- |
 | `news.json` | `slug`, `date` |
 | `resources` | `title`, `slug` |
-| `patents.json` · `awards.json` · `achievements-etc.json` | `title`, `date` |
+| `patents.json` · `awards.json` · `achievements-etc.ts` | `title`, `date` |
 | `members.json` | `name` 또는 `name_ko` (`position`·`slug` 는 비어도 됨) |
 | `publications.json` · `research.json` 의 `areas`/`projects` | `title` |
 
@@ -164,7 +164,11 @@
 붙으며, 그 안에서는 시작일 내림차순입니다. 정렬·기간 표시 규칙은
 `src/lib/projects.ts` 에 있고 `npm test` 가 지킵니다.
 
-### achievements-etc.json — 기타 성과 (초청강연·저서·언론 등)
+### achievements-etc.ts — 기타 성과 (초청강연·저서·언론 등)
+
+**지금은 빈 배열입니다** (예시 5건은 실데이터처럼 보여 지웠습니다). 형식 예시는 파일 안
+주석에 있습니다. 비어 있으면 화면에 "준비 중입니다 / Coming soon." 이 나옵니다.
+대응 Notion DB 가 없어 이 파일이 유일한 출처입니다.
 
 | 필드 | 설명 |
 | --- | --- |

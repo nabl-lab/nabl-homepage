@@ -106,7 +106,7 @@ export interface Award {
   year: number;
 }
 
-/** 기타 성과 (초청강연·저서·언론 등, achievements-etc.json) */
+/** 기타 성과 (초청강연·저서·언론 등, src/data/achievements-etc.ts) */
 export interface EtcItem {
   id: string;
   kind: string;
