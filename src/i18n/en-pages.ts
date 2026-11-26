@@ -78,6 +78,10 @@ const enPages = {
   "research.areaProjects": "Related projects",
   "research.backToAreas": "All research areas",
   "research.projectPresent": "Present",
+  "research.tabsLabel": "Project categories",
+  "research.tab.national": "National R&D Projects",
+  "research.tab.internal": "University Projects",
+  "research.tab.completed": "Completed Projects",
 
   // Projects
   "projects.lede": "Ongoing and past research projects.",

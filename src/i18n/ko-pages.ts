@@ -73,6 +73,10 @@ const koPages = {
   "research.areaProjects": "관련 연구 과제",
   "research.backToAreas": "연구 분야 전체",
   "research.projectPresent": "진행 중",
+  "research.tabsLabel": "연구 과제 분류",
+  "research.tab.national": "국가연구과제",
+  "research.tab.internal": "교내과제",
+  "research.tab.completed": "완료과제",
 
   // Projects
   "projects.lede": "진행 중이거나 완료된 연구 프로젝트입니다.",

@@ -24,6 +24,7 @@ function project(p: Partial<ResearchProject> & { id: string }): ResearchProject 
     startDate: null,
     endDate: null,
     status: "Completed",
+    category: "",
     funder: "",
     funder_ko: "",
     description: "",

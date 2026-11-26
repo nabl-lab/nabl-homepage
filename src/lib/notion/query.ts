@@ -27,6 +27,8 @@ import {
 import { checkSlugs } from "./validate";
 import { checkAllTitleless } from "./titleless";
 import { isCurrent } from "../members";
+import { checkProjectCategories } from "../project-tabs";
+import { seoulBuildDate } from "../projects";
 import {
   checkMemberResearchAreas,
   checkProjectDates,
@@ -106,6 +108,7 @@ export async function loadAll(): Promise<NotionContent> {
 
   const projects = mapped(pjRows, P_PROJECTS.publish, mapProject);
   if (projects) checkProjectDates(projects);
+  if (projects) checkProjectCategories(projects, seoulBuildDate());
 
   // Slug 경고도 현재 구성원만 본다 — 졸업생은 상세 페이지를 만들지 않으므로
   // Slug 가 없는 게 정상이다.

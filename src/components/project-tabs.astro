@@ -1,0 +1,82 @@
+---
+// 연구 과제 탭 3개 — 국가연구과제(기본) / 교내과제 / 완료과제.
+// 어느 과제가 어느 탭인지는 lib/project-tabs.ts 가 정한다.
+//
+// **JS 없이** URL 해시로 동작한다 (#national · #internal · #completed).
+//   - 해시가 없거나 JS·:has() 를 못 쓰는 브라우저 → 국가연구과제 목록이 항상 보인다
+//   - #internal / #completed → 그 패널이 :target 으로 보이고, :has() 로 국가 패널을 숨긴다
+// 정적 HTML 에 세 목록이 모두 들어 있으므로 검색엔진·스크린리더도 전부 읽을 수 있다.
+import ProjectList from "./project-list.astro";
+import { PROJECT_TABS, projectsByTab, type ProjectTab } from "../lib/project-tabs";
+import type { ResearchProject } from "../lib/content";
+import { useTranslations, type Locale, type UiKey } from "../i18n/utils";
+
+interface Props {
+  projects: ResearchProject[];
+  buildDate: string;
+  lang: Locale;
+}
+
+const { projects, buildDate, lang } = Astro.props;
+const t = useTranslations(lang);
+const byTab = projectsByTab(projects, buildDate, lang);
+const LABEL: Record<ProjectTab, UiKey> = {
+  national: "research.tab.national",
+  internal: "research.tab.internal",
+  completed: "research.tab.completed",
+};
+---
+
+<div class="project-tabs">
+  <nav aria-label={t("research.tabsLabel")} class="mb-6 flex flex-wrap gap-2 border-b border-line">
+    {
+      PROJECT_TABS.map((tab) => (
+        <a
+          href={`#${tab}`}
+          data-tab={tab}
+          class="-mb-px border-b-2 border-transparent px-3 py-2 text-sm font-medium text-ink-muted hover:text-ink"
+        >
+          {t(LABEL[tab])}
+          <span class="ml-1 text-ink-subtle tabular-nums">{byTab[tab].length}</span>
+        </a>
+      ))
+    }
+  </nav>
+
+  {
+    PROJECT_TABS.map((tab) => (
+      <section id={tab} class="tab-panel scroll-mt-24" aria-label={t(LABEL[tab])}>
+        <ProjectList projects={byTab[tab]} buildDate={buildDate} lang={lang} />
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  /* 기본: 국가연구과제만 보인다. */
+  .tab-panel {
+    display: none;
+  }
+  #national,
+  .tab-panel:target {
+    display: block;
+  }
+  /* 다른 탭이 열려 있으면 국가 패널을 숨긴다. */
+  .project-tabs:has(#internal:target, #completed:target) #national {
+    display: none;
+  }
+
+  /* 선택된 탭 표시 — 해시가 없으면 국가연구과제가 선택 상태. */
+  .project-tabs a[data-tab="national"],
+  .project-tabs:has(#internal:target) a[data-tab="internal"],
+  .project-tabs:has(#completed:target) a[data-tab="completed"] {
+    border-color: var(--color-brand);
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+  .project-tabs:has(#internal:target, #completed:target) a[data-tab="national"] {
+    border-color: transparent;
+    color: var(--color-ink-muted);
+    font-weight: 500;
+  }
+</style>

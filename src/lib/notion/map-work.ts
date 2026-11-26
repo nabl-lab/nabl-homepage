@@ -28,6 +28,7 @@ export function mapProject(page: NotionPage): ResearchProject | null {
     startDate,
     endDate,
     status: select(page, P_PROJECTS.status) ?? "",
+    category: select(page, P_PROJECTS.category) ?? "",
     funder: text(page, P_PROJECTS.funder),
     funder_ko: text(page, P_PROJECTS.funderKo),
     description: text(page, P_PROJECTS.description),

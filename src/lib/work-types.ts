@@ -24,6 +24,8 @@ export interface ResearchProject {
   endDate: string | null;
   /** Notion `Status` 값 그대로 (Planned | Ongoing | Completed). 진행 중 판정에 쓴다. */
   status: string;
+  /** Notion `Category` 값 그대로 (국가연구과제 | 교내과제 | 산학·기타). 탭을 가른다. */
+  category: string;
   funder: string;
   funder_ko: string;
   description: string;

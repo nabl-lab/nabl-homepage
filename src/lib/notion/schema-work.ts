@@ -35,6 +35,8 @@ export const P_PROJECTS = {
   description: "Description",
   descriptionKo: "Description_ko",
   status: "Status", // Planned | Ongoing | Completed
+  /** select. 연구과제 탭을 가른다 — 값은 PROJECT_CATEGORY (lib/project-tabs.ts). */
+  category: "Category",
   startDate: "Start_date",
   endDate: "End_date",
   funder: "Funding_organization",
@@ -55,6 +57,13 @@ export const P_PROJECTS = {
   relPatents: "Patents",
   relNews: "News",
   relResources: "Resources",
+} as const;
+
+/** projects `Category` 선택지. 철자가 바뀌면 그 과제는 완료과제 탭으로 가고 빌드 경고가 난다. */
+export const PROJECT_CATEGORY = {
+  national: "국가연구과제",
+  internal: "교내과제",
+  industry: "산학·기타", // 가운뎃점 U+00B7
 } as const;
 
 export const PROJECT_STATUS = {

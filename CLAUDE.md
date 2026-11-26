@@ -510,7 +510,23 @@ Notion 매퍼 안에서 계산하면 `src/data/` 의 JSON 폴백에는 규칙이
 
 ### 연구 과제 목록 규칙
 
-연도 그룹 헤딩은 쓰지 않습니다. **한 줄로 이어진 목록**이고, 진행 중인 과제만
+**탭 3개** — `/research#projects` 는 Notion `Category`(select)로 탭을 가릅니다.
+규칙은 `src/lib/project-tabs.ts` 한 곳, `tests/project-tabs.test.ts` 가 지킵니다.
+
+| 탭 (해시) | 들어가는 과제 |
+| --- | --- |
+| 국가연구과제 `#national` (기본) | `국가연구과제` 이면서 진행 중 |
+| 교내과제 `#internal` | `교내과제` 전체 (진행·종료 무관) |
+| 완료과제 `#completed` | `국가연구과제`·`산학·기타` 이면서 종료 + `Category` 가 비었거나 모르는 값 |
+
+- 탭은 **JS 없이** URL 해시 + CSS(`:target`·`:has()`)로 바뀝니다(`components/project-tabs.astro`).
+  해시가 없거나 `:has()` 를 못 쓰는 브라우저에서도 국가연구과제 목록은 항상 보입니다.
+- `Category` 가 비었거나 철자가 다르면 완료과제 탭에 나오고 빌드 경고가 납니다.
+  **진행 중인 `산학·기타`** 는 세 탭 정의 어디에도 맞지 않아 화면에 안 나오고 경고만 납니다.
+- "진행 중" 은 아래 `isOngoing` 입니다. Notion 수식 `Sort_group`(0 = 진행)과 뜻은 같지만
+  수식 값은 쓰지 않습니다(아래 "쓰지 않는 Notion 속성").
+
+각 탭 안은 연도 그룹 헤딩 없이 **한 줄로 이어진 목록**이고, 진행 중인 과제만
 배지로 구분합니다. 규칙은 전부 `src/lib/projects.ts` 의 순수 함수에 있고
 `tests/projects.test.ts` 가 지킵니다 (`npm test`).
 
