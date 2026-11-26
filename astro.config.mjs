@@ -15,13 +15,8 @@ export default defineConfig({
   // → 환경변수 SITE_URL. 페이지의 canonical 과 반드시 같은 출처를 쓴다.
   site: SITE.url,
 
-  // 구 경로 → 새 경로. Publications 를 Research 하위로 옮기면서 남긴 안전망이다.
-  // 정적 빌드에서는 meta refresh 리디렉션 HTML 이 생성된다.
-  // rest 파라미터는 0개 세그먼트도 매칭하므로 한 줄로 기본 경로와 분류 경로를 모두 덮는다.
-  redirects: {
-    '/[...lang]/achievements/publications/[...filters]':
-      '/[...lang]/research/publications/[...filters]',
-  },
+  // 옛 경로 이동(301)은 public/_redirects 에 있다 (/en/… → 접두어 없음,
+  // /research/publications → /achievements/publications, /achievements/awards → PI 페이지).
 
   // 다국어 라우팅: 영어(기본 언어)는 접두사 없이 루트(/, /members/ …),
   // 한국어는 /ko/... 로 페이지를 생성한다. 페이지 폴더는 src/pages/[...lang]/ 이고
@@ -39,8 +34,6 @@ export default defineConfig({
   // 루트(/)는 영어 홈이므로 sitemap 에 들어간다.
   integrations: [
     sitemap({
-      // 구 경로 리디렉션 페이지는 sitemap 에서 뺀다 (noindex 리디렉션).
-      filter: (page) => !page.includes("/achievements/publications"),
       i18n: {
         defaultLocale: 'en',
         locales: { en: 'en', ko: 'ko' },

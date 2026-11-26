@@ -12,7 +12,7 @@
  *
  * 필터는 JS 없이 **정적 경로**로 구현한다 (이 사이트의 기존 방식).
  * 경로 한 칸은 분류 슬러그, 4자리 숫자는 연도로 읽는다. 둘 다 생략하면 전체 목록이다.
- *   /research/publications/international/2023  → 분류 + 연도
+ *   /achievements/publications/international/2023  → 분류 + 연도
  */
 import type { Publication } from "./content-types";
 import {
@@ -144,5 +144,5 @@ export function publicationFilterParam(
 /** 분류·연도로 화면 링크 경로를 만든다. */
 export function publicationPath(type: string | null, year: number | null): string {
   const param = publicationFilterParam(type, year);
-  return `/research/publications${param ? "/" + param : ""}`;
+  return `/achievements/publications${param ? "/" + param : ""}`;
 }

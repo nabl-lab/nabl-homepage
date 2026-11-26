@@ -163,7 +163,7 @@ nabl-homepage/
 아래 규칙을 지키지 않으면 언어 전환이나 폴백이 깨집니다.
 
 ### URL 구조
-- **영어(기본 언어)는 접두어 없이 루트**(`/`, `/members/`, `/research/publications/`),
+- **영어(기본 언어)는 접두어 없이 루트**(`/`, `/members/`, `/achievements/publications/`),
   **한국어는 `/ko/…`** 입니다. 규칙은 `src/i18n/paths.ts` 한 곳에 있고
   `tests/i18n-paths.test.ts` 가 지킵니다.
 - 예전 주소 `/en/…` 는 `public/_redirects` 가 접두어 없는 주소로 **301** 이동시킵니다
@@ -426,7 +426,7 @@ About 의 화면 규칙(패널 앵커·반대 언어 부제·Code → 색)은 `s
 | 공개인데 Slug 없음 | Slug 를 채움 (없으면 상세 페이지가 안 생김) |
 | 공개인데 Description 양쪽 다 빔 | 본문이 비므로 한쪽이라도 채움 |
 | Slug 중복 | 하나만 상세 페이지가 생김 |
-| Slug 가 `publications` | `/research/publications` 와 겹치므로 다른 값으로 |
+| Slug 가 `publications` | 옛 주소 `/research/publications` 의 301 이동 규칙에 걸려 상세 페이지가 안 열리므로 다른 값으로 |
 
 ### 현재 구성원 / Alumni 는 `구성원 상태` 로 갈린다
 
@@ -597,12 +597,15 @@ Notion 매퍼 안에서 계산하면 `src/data/` 의 JSON 폴백에는 규칙이
 
 | 경로 | 보이는 것 |
 | --- | --- |
-| `/research/publications` | 논문 전체 · 전체 연도 |
-| `/research/publications/international` | 분류만 |
-| `/research/publications/2023` | 연도만 |
-| `/research/publications/international/2023` | 분류 + 연도 |
+| `/achievements/publications` | 논문 전체 · 전체 연도 |
+| `/achievements/publications/international` | 분류만 |
+| `/achievements/publications/2023` | 연도만 |
+| `/achievements/publications/international/2023` | 분류 + 연도 |
 | `/achievements/patents` | 특허 **등록** (기본) |
 | `/achievements/patents/filed` | 특허 **출원** |
+
+논문은 **연구성과(`/achievements`) 아래**입니다(2026-11-26 이동). 옛 `/research/publications/…`
+는 `public/_redirects` 가 같은 필터 경로 그대로 301 이동시킵니다.
 
 필터 바는 선택지가 하나뿐이면 스스로 숨습니다 (전체 목록과 같아지므로).
 Notion 에 새 분류나 새 연도가 들어오면 버튼이 자동으로 늘어납니다.

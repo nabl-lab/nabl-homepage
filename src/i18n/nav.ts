@@ -40,19 +40,20 @@ export const NAV: NavNode[] = [
     key: "nav.research",
     path: "/research",
     children: [
-      // 연구 범위·분야는 About 페이지에 있다 (/research 에는 과제·논문만).
+      // 연구 범위·분야는 About 페이지에 있다 (/research 에는 과제 + 최근 논문 미리보기).
       { key: "nav.research.scope", path: "/about#scope" },
       { collection: "research", path: "/about#areas" },
       { collection: "projects", path: "/research#projects" },
-      { collection: "publications", path: "/research/publications" },
     ],
   },
   {
+    // 연구성과 = 논문 · 특허 · 기타. 수상은 지도교수 페이지 하단(/members/pi#awards)에 있다.
+    // 옛 /research/publications 는 public/_redirects 가 301 로 이 경로에 보낸다.
     key: "nav.achievements",
-    path: "/achievements/patents",
+    path: "/achievements/publications",
     children: [
+      { collection: "publications", path: "/achievements/publications" },
       { collection: "patents", path: "/achievements/patents" },
-      { collection: "awards", path: "/achievements/awards" },
       { key: "nav.achievements.etc", path: "/achievements/etc" },
     ],
   },

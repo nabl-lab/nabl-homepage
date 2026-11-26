@@ -1,15 +1,15 @@
 ---
-// 논문 (/research/publications[/<분류>][/<연도>] · /ko/research/publications[/<분류>][/<연도>]).
+// 논문 (/achievements/publications[/<분류>][/<연도>] · /ko/achievements/publications[/<분류>][/<연도>]).
 //
 // 필터는 JS 없이 **별도 정적 경로**로 구현한다 (공유 가능·SEO·견고함).
 // 정적 사이트라 `?year=2023` 같은 쿼리는 빌드 시점에 읽을 수 없어 클라이언트 JS 가
 // 필요해지는데, 이 사이트는 필터를 JS 없이 만드는 방식으로 통일돼 있다.
 // 정적 경로도 그대로 공유할 수 있으므로 같은 목적을 달성한다.
 //
-//   /research/publications                     전체 · 전체 연도
-//   /research/publications/international        분류만
-//   /research/publications/2023                 연도만
-//   /research/publications/international/2023   분류 + 연도
+//   /achievements/publications                     전체 · 전체 연도
+//   /achievements/publications/international        분류만
+//   /achievements/publications/2023                 연도만
+//   /achievements/publications/international/2023   분류 + 연도
 //
 // 경로 해석·연도 그룹 규칙은 src/lib/publications.ts 한 곳에 모여 있다.
 import BaseLayout from "../../../../layouts/base-layout.astro";

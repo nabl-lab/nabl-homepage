@@ -14,7 +14,7 @@ const koCommon = {
   "nav.about": "연구실 소개",
   "nav.research": "연구",
   "nav.research.scope": "연구 범위",
-  "nav.achievements": "연구 성과",
+  "nav.achievements": "연구성과",
   "nav.achievements.etc": "기타",
   "nav.resources": "자료실",
   "nav.contact": "연락처",

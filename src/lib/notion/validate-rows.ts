@@ -94,7 +94,7 @@ export function checkMemberResearchAreas(
  *  - 공개됐는데 Slug 없음 → 상세 페이지를 만들 수 없다 (요구사항상 치명적)
  *  - 공개됐는데 Description·Description_ko 둘 다 없음 → 상세 페이지 본문이 빈다
  *  - Slug 중복 → 둘 중 하나만 상세 페이지가 생긴다 (정적 경로 충돌 방지로 걸러진다)
- *  - Slug 가 예약어와 겹침 → `/research/publications` 경로와 부딪친다.
+ *  - Slug 가 예약어와 겹침 → 옛 `/research/publications` 301 이동 규칙에 걸린다.
  *    예전에 News 의 빈 Slug 가 목록 경로와 충돌해 빌드를 죽인 적이 있어 넣었다.
  *
  * 미공개 행은 상세 페이지를 만들지 않으므로 점검하지 않는다.

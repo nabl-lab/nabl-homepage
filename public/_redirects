@@ -3,3 +3,10 @@
 # '!' 는 같은 경로에 파일이 있어도 강제로 이동시킨다는 뜻이다.
 /en      /         301!
 /en/*    /:splat   301!
+
+# 논문을 연구(/research) 아래에서 연구성과(/achievements) 아래로 옮겼다 (2026-11-26).
+# 분류·연도 필터 경로(/international/2023 등)도 그대로 따라간다.
+/research/publications        /achievements/publications           301!
+/research/publications/*      /achievements/publications/:splat    301!
+/ko/research/publications     /ko/achievements/publications        301!
+/ko/research/publications/*   /ko/achievements/publications/:splat 301!

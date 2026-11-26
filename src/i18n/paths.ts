@@ -1,8 +1,8 @@
 /**
  * 언어별 URL 규칙 — **경로를 만드는 규칙은 이 파일 하나에만 둔다.**
  *
- *   영어(기본 언어) = 접두어 없음   /  /members/  /research/publications/
- *   한국어          = /ko/ 접두어   /ko/  /ko/members/  /ko/research/publications/
+ *   영어(기본 언어) = 접두어 없음   /  /members/  /achievements/publications/
+ *   한국어          = /ko/ 접두어   /ko/  /ko/members/  /ko/achievements/publications/
  *
  * 페이지 폴더는 `src/pages/[...lang]/` 이다. rest 파라미터라서 값이 비면(undefined)
  * 루트에 생성된다 — 영어는 lang 이 비고, 한국어만 lang="ko" 를 받는다 (langParam).
