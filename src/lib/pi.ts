@@ -1,9 +1,7 @@
 /**
  * PI(책임교수) 식별.
  *
- * 예전에는 수상 필터·대표 논문·정렬까지 여기 있었는데, 정렬은 lib/person.ts 로 옮기고
- * 수상·대표 논문 섹션은 PI 페이지에서 뺐다(시안의 섹션 구성에 없다).
- * 그래서 지금은 "누가 PI 인가" 하나만 남았다.
+ * 정렬·수상 고르기(awardsOf)는 lib/person.ts 에 있다. 여기는 "누가 PI 인가" 하나만 둔다.
  */
 import { members, PI_POSITION } from "./content";
 import type { Member } from "./content";

@@ -1,13 +1,15 @@
 ---
 // 책임교수(PI) 페이지 (/members/pi · /ko/members/pi).
 //
-// 왼쪽 사이드바: 신원. 오른쪽 본문: 연구 관심사 → 연구 분야 → 학력 → 경력 → 대외활동.
+// 왼쪽 사이드바: 신원. 오른쪽 본문: 연구 관심사 → 연구 분야 → 학력 → 경력 → 대외활동 → 수상.
 // 비어 있는 섹션은 제목까지 통째로 숨긴다.
 //
 // 두 칸 틀(ProfileLayout)과 신원·연구 관심사·연구 분야 블록은 구성원 상세
 // (/members/[slug])와 **같은 컴포넌트**를 쓴다 (components/person/).
 // PI 전용으로 따로 만들면 두 화면이 어긋난다.
-// 4·5·6 은 piProfile DB 가 교수님 것뿐이라 이 페이지에만 나온다.
+// 학력·경력·대외활동은 piProfile DB 가 교수님 것뿐이라 이 페이지에만 나온다.
+// 수상은 Awards DB 에서 `Recipient` 에 지도교수가 들어 있는 공개 행만 (lib/person.ts 의 awardsOf).
+// 예전 /achievements/awards 는 public/_redirects 가 이 페이지의 #awards 로 301 이동시킨다.
 import BaseLayout from "../../../layouts/base-layout.astro";
 import PageHeader from "../../../components/page-header.astro";
 import ProfileLayout from "../../../components/person/profile-layout.astro";
@@ -16,13 +18,16 @@ import Identity from "../../../components/person/identity.astro";
 import ResearchInterests from "../../../components/person/research-interests.astro";
 import ResearchAreas from "../../../components/person/research-areas.astro";
 import Timeline from "../../../components/person/timeline.astro";
+import AwardList from "../../../components/person/award-list.astro";
 import EmptyState from "../../../components/empty-state.astro";
 import {
   piEducation,
   piCareer,
   piActivities,
+  awards,
   localizedText,
 } from "../../../lib/content";
+import { awardsOf } from "../../../lib/person";
 import { pi } from "../../../lib/pi";
 import { collectionLabel } from "../../../config/collections";
 import {
@@ -43,6 +48,8 @@ const hasInterests = pi
         localizedText(pi, "researchDescription", lang),
     )
   : false;
+
+const piAwards = pi ? awardsOf(awards, pi.id) : [];
 ---
 
 <BaseLayout lang={lang} title={t("pi.pageTitle")} description={t("pi.lede")}>
@@ -90,6 +97,14 @@ const hasInterests = pi
         piActivities.length > 0 && (
           <SectionBlock title={t("pi.activities")}>
             <Timeline entries={piActivities} lang={lang} />
+          </SectionBlock>
+        )
+      }
+
+      {
+        piAwards.length > 0 && (
+          <SectionBlock title={collectionLabel("awards", lang)} id="awards">
+            <AwardList awards={piAwards} lang={lang} />
           </SectionBlock>
         )
       }

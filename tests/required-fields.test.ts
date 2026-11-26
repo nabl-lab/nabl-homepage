@@ -158,6 +158,7 @@ test("수상은 날짜가 없으면 빠진다 (NaN 연도 그룹 방지)", () =>
     title_ko: "",
     recipient: "",
     recipient_ko: "",
+    recipientIds: [],
     organization: "",
     organization_ko: "",
     year: 0,

@@ -15,9 +15,7 @@ const enPages = {
   "home.stats.publications": "Publications",
   "home.stats.patents": "Patents",
   "home.stats.researchers": "Researchers",
-  "home.stats.awards": "Awards",
   "home.news.title": "Latest news",
-  "home.awards.title": "Recent awards",
   "home.contact.title": "Contact",
 
   // About

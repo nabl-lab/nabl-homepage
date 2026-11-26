@@ -9,7 +9,6 @@ import AboutSummary from "../../components/home/about-summary.astro";
 import LatestNews from "../../components/home/latest-news.astro";
 import ResearchAreas from "../../components/home/research-areas.astro";
 import StatCounters from "../../components/home/stat-counters.astro";
-import RecentAwards from "../../components/home/recent-awards.astro";
 import ContactSummary from "../../components/home/contact-summary.astro";
 import {
   pageLocale,
@@ -29,6 +28,5 @@ const t = useTranslations(lang);
   <LatestNews lang={lang} />
   <ResearchAreas lang={lang} />
   <StatCounters lang={lang} />
-  <RecentAwards lang={lang} />
   <ContactSummary lang={lang} />
 </BaseLayout>

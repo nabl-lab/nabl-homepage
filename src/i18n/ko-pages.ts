@@ -12,9 +12,7 @@ const koPages = {
   "home.stats.publications": "논문",
   "home.stats.patents": "특허",
   "home.stats.researchers": "연구원",
-  "home.stats.awards": "수상",
   "home.news.title": "최신 소식",
-  "home.awards.title": "최근 수상 내역",
   "home.contact.title": "연락처",
 
   // About

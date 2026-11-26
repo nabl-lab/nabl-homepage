@@ -100,6 +100,11 @@ export interface Award {
   title_ko: string;
   recipient: string;
   recipient_ko: string;
+  /**
+   * 수상자 구성원의 Notion 페이지 id (`Recipient` relation 그대로).
+   * 지도교수 페이지가 "지도교수가 수상자인 행" 만 고르는 데 쓴다 (lib/person.ts 의 awardsOf).
+   */
+  recipientIds: string[];
   organization: string;
   organization_ko: string;
   date: string;

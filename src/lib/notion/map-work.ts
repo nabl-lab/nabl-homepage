@@ -93,10 +93,8 @@ export function mapAward(page: NotionPage, index: RelationIndex): Award | null {
   const titleKo = text(page, P_AWARDS.titleKo);
   if (!title && !titleKo) return null;
 
-  const people = resolveRefs(
-    relationIds(page, P_AWARDS.relRecipient),
-    index.members,
-  );
+  const recipientIds = relationIds(page, P_AWARDS.relRecipient);
+  const people = resolveRefs(recipientIds, index.members);
   const when = date(page, P_AWARDS.date) ?? "";
   // Year 는 formula(number). Date 가 비면 null 이므로 날짜에서 직접 보정한다.
   const formulaYear = formula(page, P_AWARDS.year);
@@ -113,6 +111,7 @@ export function mapAward(page: NotionPage, index: RelationIndex): Award | null {
     title_ko: titleKo,
     recipient: people.map((p) => p.name).filter(Boolean).join(", "),
     recipient_ko: people.map((p) => p.name_ko).filter(Boolean).join(", "),
+    recipientIds,
     organization: text(page, P_AWARDS.organization),
     organization_ko: text(page, P_AWARDS.organizationKo),
     date: when,

@@ -747,9 +747,16 @@ PI 전용 컴포넌트를 따로 만들지 마세요.
 | 연구 관심사 (연구 주제 + 연구 설명) | `person/research-interests.astro` | 공통 |
 | 연구 분야 카드 | `person/research-areas.astro` | 공통 |
 | 학력 / 경력 / 대외 활동 | `person/timeline.astro` | 지도교수만 |
+| 수상 (`#awards`, 맨 아래) | `person/award-list.astro` | 지도교수만 |
 | 학위 이력 | 상세 페이지 안에서 직접 | 구성원만 |
 
 섹션 제목 틀(위쪽 구분선 + 작은 대문자 제목)은 `person/section-block.astro` 하나입니다.
+
+**수상** — 독립 메뉴·페이지(`/achievements/awards`)를 없애고 지도교수 페이지 맨 아래로
+옮겼습니다(2026-11-26). Awards DB 의 공개 행 중 **`Recipient` 에 지도교수가 들어 있는 행만**,
+날짜 최신순입니다(`lib/person.ts` 의 `awardsOf`, 타입의 `recipientIds`). 0건이면 섹션을
+숨깁니다. 옛 주소는 `public/_redirects` 가 `/members/pi#awards` 로 301 이동시킵니다.
+홈의 수상 통계·최근 수상 섹션도 같이 없앴습니다.
 
 **두 칸 배치** — 왼쪽 사이드바(신원 블록) + 오른쪽 본문(나머지 블록).
 틀은 `person/profile-layout.astro` 하나이고 두 화면이 같이 씁니다.

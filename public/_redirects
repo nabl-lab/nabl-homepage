@@ -10,3 +10,7 @@
 /research/publications/*      /achievements/publications/:splat    301!
 /ko/research/publications     /ko/achievements/publications        301!
 /ko/research/publications/*   /ko/achievements/publications/:splat 301!
+
+# 수상은 독립 메뉴를 없애고 지도교수 페이지 하단으로 옮겼다 (2026-11-26).
+/achievements/awards      /members/pi#awards      301!
+/ko/achievements/awards   /ko/members/pi#awards   301!

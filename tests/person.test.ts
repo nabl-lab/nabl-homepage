@@ -9,6 +9,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
+  awardsOf,
   careerGroups,
   positionLine,
   profileLinks,
@@ -16,7 +17,7 @@ import {
   sortedAreas,
   yearRange,
 } from "../src/lib/person.ts";
-import type { Member, MemberResearchArea, PiEntry } from "../src/lib/content-types.ts";
+import type { Award, Member, MemberResearchArea, PiEntry } from "../src/lib/content-types.ts";
 
 const entry = (p: Partial<PiEntry> & { text: string }): PiEntry => ({
   text_ko: "",
@@ -142,4 +143,32 @@ test("학력·대외활동은 Order 우선, 같으면 시작연도 내림차순"
     entry({ text: "new", startYear: 1997, order: 10 }),
   ]);
   assert.deepEqual(sorted.map((e) => e.text), ["new", "old"]);
+});
+
+const award = (p: Partial<Award> & { id: string }): Award => ({
+  title: p.id,
+  title_ko: "",
+  recipient: "",
+  recipient_ko: "",
+  recipientIds: [],
+  organization: "",
+  organization_ko: "",
+  date: "",
+  year: 0,
+  ...p,
+});
+
+test("awardsOf: 그 사람이 수상자인 행만, 날짜 최신순", () => {
+  const PI = "bc82dab6";
+  const list = [
+    award({ id: "old", recipientIds: [PI], date: "2019-01-01" }),
+    award({ id: "student", recipientIds: ["02b2dab6"], date: "2025-01-01" }),
+    award({ id: "new", recipientIds: ["x", PI], date: "2024-05-01" }),
+    award({ id: "nodate", recipientIds: [PI], date: "" }),
+  ];
+  assert.deepEqual(awardsOf(list, PI).map((a) => a.id), ["new", "old", "nodate"]);
+});
+
+test("awardsOf: 해당 행이 없으면 빈 배열 (화면에서 섹션을 숨긴다)", () => {
+  assert.deepEqual(awardsOf([award({ id: "a", recipientIds: ["other"] })], "bc82dab6"), []);
 });

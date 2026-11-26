@@ -6,7 +6,7 @@
  *
  * import 에 `.ts` 를 붙인 이유는 src/lib/projects.ts 주석 참고 (node --test 직접 실행).
  */
-import type { Member, MemberResearchArea, PiEntry } from "./content-types";
+import type { Award, Member, MemberResearchArea, PiEntry } from "./content-types";
 
 /** 외부 프로필 링크 한 줄. 비어 있는 링크는 목록에 넣지 않는다. */
 export interface ProfileLink {
@@ -83,4 +83,16 @@ export function yearRange(
   return entry.startYear === entry.endYear
     ? String(entry.startYear)
     : `${entry.startYear} \u2013 ${end}`;
+}
+
+/**
+ * 한 사람이 수상자로 들어 있는 수상 목록 — 지도교수 페이지 하단 「수상」 섹션.
+ * Notion `Recipient` relation 에 그 사람의 페이지 id 가 있는 행만, 날짜 내림차순(최신 먼저).
+ * 날짜가 같으면 원래 순서. 공개(`Publish`) 여부는 매퍼가 이미 걸렀다.
+ * 0건이면 화면이 섹션을 통째로 숨긴다.
+ */
+export function awardsOf(awards: Award[], personId: string): Award[] {
+  return awards
+    .filter((a) => a.recipientIds.includes(personId))
+    .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 }
