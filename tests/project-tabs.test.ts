@@ -51,9 +51,9 @@ test("교내과제는 진행·종료 무관하게 교내 탭", () => {
   assert.equal(projectTab(proj({ category: "교내과제", ...ONGOING }), BUILD), "internal");
 });
 
-test("산학·기타: 종료면 완료 탭, 진행 중이면 어느 탭에도 없음", () => {
+test("산학·기타: 진행 중이면 국가연구과제 탭, 종료면 완료 탭", () => {
   assert.equal(projectTab(proj({ category: "산학·기타" }), BUILD), "completed");
-  assert.equal(projectTab(proj({ category: "산학·기타", ...ONGOING }), BUILD), null);
+  assert.equal(projectTab(proj({ category: "산학·기타", ...ONGOING }), BUILD), "national");
 });
 
 test("Category 가 비었거나 모르는 값이면 완료 탭 (진행 중이어도)", () => {
@@ -67,30 +67,27 @@ test("탭 안 정렬은 기존 규칙: 진행 중 먼저, 시작일 늦은 순",
     proj({ id: "new", startDate: "2022-03-01" }),
     proj({ id: "x", category: "교내과제", startDate: "2019-01-01" }),
     proj({ id: "live", ...ONGOING, startDate: "2024-01-01" }),
+    proj({ id: "ind", category: "산학·기타", ...ONGOING, startDate: "2025-01-01" }),
   ];
   const tabs = projectsByTab(list, BUILD, "ko");
-  assert.deepEqual(tabs.national.map((p) => p.id), ["live"]);
+  assert.deepEqual(tabs.national.map((p) => p.id), ["ind", "live"]);
   assert.deepEqual(tabs.internal.map((p) => p.id), ["x"]);
   assert.deepEqual(tabs.completed.map((p) => p.id), ["new", "old"]);
 });
 
-test("Category 경고: 빈 값·모르는 값, 진행 중 산학·기타", () => {
-  checkProjectCategories(
-    [
-      proj({ title_ko: "정상" }),
-      proj({ title_ko: "빈칸", category: "" }),
-      proj({ title_ko: "오타", category: "국가과제" }),
-      proj({ title_ko: "산학진행", category: "산학·기타", ...ONGOING }),
-    ],
-    BUILD,
-  );
-  assert.equal(warnings.length, 2);
+test("Category 경고: 빈 값·모르는 값만 (진행 중 산학·기타는 경고 없음)", () => {
+  checkProjectCategories([
+    proj({ title_ko: "정상" }),
+    proj({ title_ko: "빈칸", category: "" }),
+    proj({ title_ko: "오타", category: "국가과제" }),
+    proj({ title_ko: "산학진행", category: "산학·기타", ...ONGOING }),
+  ]);
+  assert.equal(warnings.length, 1);
   assert.match(warnings[0], /2건 → 완료과제 탭/);
   assert.match(warnings[0], /빈칸, 오타 \("국가과제"\)/);
-  assert.match(warnings[1], /산학진행/);
 });
 
 test("정상 데이터면 경고 없음", () => {
-  checkProjectCategories([proj({}), proj({ category: "교내과제" })], BUILD);
+  checkProjectCategories([proj({}), proj({ category: "교내과제" })]);
   assert.deepEqual(warnings, []);
 });
