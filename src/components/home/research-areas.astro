@@ -1,11 +1,11 @@
 ---
-// 홈 - 연구 분야 카드. About 과 같은 순서 규칙을 쓴다 (lib/research.ts).
-//   Theme 4개 = Research DB `Order` 오름차순 (N 10 → A 20 → B 30 → L 40)
-//   Scope 행 = 그 뒤에 따로 (4개 분야 카드와 구분)
+// 홈 - 연구 분야 카드. Research DB 의 Category=Theme 행(N·A·B·L)만,
+// About 과 같은 Order 오름차순(N 10 → A 20 → B 30 → L 40)으로 보여 준다 (lib/research.ts).
+// Scope 행은 홈에 나오지 않는다 — About 의 연구 범위에만 나온다.
 // 예전에는 정렬 없이 Notion 응답 순서 그대로 써서 B·A·N·L 처럼 섞여 나왔다.
 import Section from "../section.astro";
 import { researchAreas, localizedText } from "../../lib/content";
-import { scopeAreas, themeAreas } from "../../lib/research";
+import { themeAreas } from "../../lib/research";
 import { useTranslations, withLocale, type Locale } from "../../i18n/utils";
 
 interface Props {
@@ -15,7 +15,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-const areas = [...themeAreas(researchAreas), ...scopeAreas(researchAreas)]
+const areas = themeAreas(researchAreas)
   .map((a) => ({
     id: a.id,
     title: localizedText(a, "title", lang),
