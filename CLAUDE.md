@@ -387,7 +387,7 @@ Notion Research DB 한 곳에 `Scope`(연구 범위)와 `Theme`(세부 주제)�
 | `Theme` | **N·A·B·L 스트립 + 분야 패널** (큰 글자·제목·반대 언어 부제·설명·Keywords·Image) | **공개 + Slug 있음** 일 때만 |
 
 둘 다 `Order` 오름차순이고 값이 없으면 맨 뒤입니다.
-**`/research` 에는 이제 Scope·Theme 가 없습니다** — 연구 과제와 최근 논문만 남았고,
+**`/research` 에는 이제 Scope·Theme 가 없습니다** — 연구 과제만 남았고(논문은 연구성과 › 논문에만),
 헤더 메뉴의 "연구 범위"·"연구 분야" 는 `/about#scope`·`/about#areas` 로 갑니다(`nav.ts`).
 분야 상세(`/research/<slug>`)는 그대로이고, About 패널 제목이 그쪽으로 링크합니다.
 

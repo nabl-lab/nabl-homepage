@@ -64,7 +64,7 @@ const koPages = {
   "contact.emailValue": "nabl.webmaster@gmail.com",
 
   // Research
-  "research.lede": "연구 과제와 최근 논문입니다. 연구 범위와 분야는 연구실 소개에 있습니다.",
+  "research.lede": "연구 과제입니다. 연구 범위와 분야는 연구실 소개, 논문은 연구성과에 있습니다.",
   "research.projectFunder": "지원 기관",
   "research.projectsOngoing": "진행 중",
   "research.areaMembers": "소속 연구원",

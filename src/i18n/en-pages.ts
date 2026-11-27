@@ -69,7 +69,7 @@ const enPages = {
   "contact.emailValue": "nabl.webmaster@gmail.com",
 
   // Research
-  "research.lede": "Our research projects and recent publications. Scope and areas are on the About page.",
+  "research.lede": "Our research projects. Scope and areas are on the About page; publications are under Achievements.",
   "research.projectFunder": "Funded by",
   "research.projectsOngoing": "Ongoing",
   "research.areaMembers": "Members",

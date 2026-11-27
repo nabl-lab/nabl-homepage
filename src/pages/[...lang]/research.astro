@@ -1,18 +1,17 @@
 ---
-// 연구 (/research · /ko/research). 연구 과제 + 최근 논문.
+// 연구 (/research · /ko/research). 연구 과제(탭 3개)만 있다.
+// 논문은 연구성과 › 논문(/achievements/publications)에서만 보여 준다 (예전 최근 5건 미리보기는 삭제).
 // 연구 범위(Scope)·연구 분야(Theme)는 About 으로 옮겼다 (/about#scope, /about#areas).
 // 헤더 하위 메뉴도 그쪽 앵커로 연결된다 (i18n/nav.ts). 분야 상세(/research/<slug>)는 그대로다.
 import BaseLayout from "../../layouts/base-layout.astro";
 import PageHeader from "../../components/page-header.astro";
 import Section from "../../components/section.astro";
 import ProjectTabs from "../../components/project-tabs.astro";
-import PublicationItem from "../../components/publication-item.astro";
-import { researchProjects, publications } from "../../lib/content";
+import { researchProjects } from "../../lib/content";
 import {
   pageLocale,
   localePaths,
   useTranslations,
-  withLocale,
 } from "../../i18n/utils";
 import { collectionLabel } from "../../config/collections";
 import { seoulBuildDate } from "../../lib/projects";
@@ -21,12 +20,6 @@ export const getStaticPaths = localePaths;
 
 const lang = pageLocale(Astro.params.lang);
 const t = useTranslations(lang);
-
-// 최근 논문 5건만 보여주고 전체는 링크로.
-// year 는 null 일 수 있으므로("연도 미상") 0 으로 보아 맨 뒤로 보낸다.
-const recentPublications = [...publications]
-  .sort((a, b) => (b.year ?? 0) - (a.year ?? 0))
-  .slice(0, 5);
 
 // 연구 과제는 탭 3개로 나눠 보여 준다 (국가연구과제 / 교내과제 / 완료과제).
 // 어느 과제가 어느 탭인지는 lib/project-tabs.ts, 탭 안 정렬은 lib/projects.ts 규칙 그대로.
@@ -41,24 +34,4 @@ const buildDate = seoulBuildDate();
   <Section id="projects" title={collectionLabel("projects", lang)}>
     <ProjectTabs projects={researchProjects} buildDate={buildDate} lang={lang} />
   </Section>
-
-  {
-    recentPublications.length > 0 && (
-      <Section id="publications" title={collectionLabel("publications", lang)} muted>
-        <a
-          slot="cta"
-          href={withLocale(lang, "/achievements/publications")}
-          aria-label={`${t("common.viewAll")} — ${collectionLabel("publications", lang)}`}
-          class="shrink-0 text-sm font-medium text-brand hover:underline"
-        >
-          {t("common.viewAll")} →
-        </a>
-        <div class="divide-y divide-line border-y border-line">
-          {recentPublications.map((p) => (
-            <PublicationItem publication={p} lang={lang} />
-          ))}
-        </div>
-      </Section>
-    )
-  }
 </BaseLayout>

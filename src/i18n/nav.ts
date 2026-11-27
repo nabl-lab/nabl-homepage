@@ -40,7 +40,7 @@ export const NAV: NavNode[] = [
     key: "nav.research",
     path: "/research",
     children: [
-      // 연구 범위·분야는 About 페이지에 있다 (/research 에는 과제 + 최근 논문 미리보기).
+      // 연구 범위·분야는 About 페이지에 있다 (/research 에는 연구 과제만).
       { key: "nav.research.scope", path: "/about#scope" },
       { collection: "research", path: "/about#areas" },
       { collection: "projects", path: "/research#projects" },
