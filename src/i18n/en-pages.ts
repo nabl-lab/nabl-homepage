@@ -79,8 +79,8 @@ const enPages = {
   "research.tabsLabel": "Project categories",
   "etc.empty": "Coming soon.",
   "research.tab.national": "National R&D Projects",
-  "research.tab.internal": "University Projects",
-  "research.tab.completed": "Completed Projects",
+  "research.tab.nationalCompleted": "Completed National Projects",
+  "research.tab.other": "Other Projects",
 
   // Projects
   "projects.lede": "Ongoing and past research projects.",

@@ -59,11 +59,10 @@ export const P_PROJECTS = {
   relResources: "Resources",
 } as const;
 
-/** projects `Category` 선택지. 철자가 바뀌면 그 과제는 완료과제 탭으로 가고 빌드 경고가 난다. */
+/** projects `Category` 선택지. 철자가 바뀌면 그 과제는 기타과제 탭으로 가고 빌드 경고가 난다. */
 export const PROJECT_CATEGORY = {
   national: "국가연구과제",
-  internal: "교내과제",
-  industry: "산학·기타", // 가운뎃점 U+00B7
+  other: "기타과제",
 } as const;
 
 export const PROJECT_STATUS = {
