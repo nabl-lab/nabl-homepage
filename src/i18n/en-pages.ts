@@ -31,6 +31,7 @@ const enPages = {
   // Members
   "members.title": "Members",
   "members.currentTitle": "Current Members",
+  "members.piProfileLink": "View profile",
   "members.lede": "Current members of NABL, grouped by role.",
   "member.degreeLabel": "Degrees",
   "member.joinedLabel": "Joined",

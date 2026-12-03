@@ -14,7 +14,7 @@ import { P_MEMBERS, P_PI_PROFILE } from "./schema-people.ts";
 import { RESEARCH_CATEGORY } from "./schema-work.ts";
 import { text, num, bool, select, date, email, url, multiSelect, relationIds } from "./parsers.ts";
 import { assetPath } from "./assets.ts";
-import { PI_POSITION } from "../content-helpers.ts";
+import { isPiPosition } from "../content-helpers.ts";
 
 /** members: `홈페이지 공개` 체크된 행만 사이트에 노출한다. */
 export function isMemberPublished(page: NotionPage): boolean {
@@ -85,8 +85,8 @@ export function mapMember(page: NotionPage, index: RelationIndex): Member | null
     order: num(page, P_MEMBERS.order) ?? undefined,
     joinedDate: date(page, P_MEMBERS.joined) ?? "",
     leftDate: date(page, P_MEMBERS.left) ?? "",
-    // 연구원 이메일은 개인정보라 읽지도 않는다 (지도교수 행만 예외, Member.publicEmail).
-    publicEmail: position === PI_POSITION ? (email(page, P_MEMBERS.email) ?? "") : "",
+    // 연구원 이메일은 개인정보라 읽지도 않는다 (책임교수 행만 예외, Member.publicEmail).
+    publicEmail: isPiPosition(position) ? (email(page, P_MEMBERS.email) ?? "") : "",
     positionTitle: text(page, P_MEMBERS.position1),
     positionTitle_ko: text(page, P_MEMBERS.positionKo),
     // 접미사 없는 쪽이 영문이다. text() 가 plain_text 만 이어 붙이므로 서식은 버려진다.

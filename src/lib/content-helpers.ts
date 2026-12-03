@@ -59,7 +59,8 @@ export function localized(
  * 영문 화면 라벨은 i18n 의 optionLabel("memberPosition", …) 이 담당한다.
  */
 export const POSITION_ORDER = [
-  "지도교수",
+  "책임교수",
+  "지도교수", // 옛 이름. Notion 값 전환 기간 동안 같이 인식한다 (PI_POSITIONS)
   "연구교수",
   "박사후연구원",
   "박사과정",
@@ -69,8 +70,15 @@ export const POSITION_ORDER = [
   "행정",
 ] as const;
 
-/** 지도교수(PI)를 가리키는 직책 값. PI 식별은 문자열을 직접 쓰지 말고 이 상수를 쓴다. */
-export const PI_POSITION: string = POSITION_ORDER[0];
+/**
+ * 책임교수(PI)를 가리키는 직책 값. 새 이름 `책임교수` 와 옛 이름 `지도교수` 를 **둘 다** 인식한다
+ * (Notion 값을 바꾸는 동안 어느 쪽이든 PI 로 본다). PI 판별은 반드시 isPiPosition 을 쓴다.
+ */
+export const PI_POSITIONS: readonly string[] = ["책임교수", "지도교수"];
+
+export function isPiPosition(position: string): boolean {
+  return PI_POSITIONS.includes(position);
+}
 
 export function positionRank(position: string): number {
   const i = (POSITION_ORDER as readonly string[]).indexOf(position);

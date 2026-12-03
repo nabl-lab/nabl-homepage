@@ -28,6 +28,7 @@ const koPages = {
   // Members
   "members.title": "구성원",
   "members.currentTitle": "현재 구성원",
+  "members.piProfileLink": "프로필 보기",
   "members.lede": "직책별로 정리한 NABL 현재 구성원입니다.",
   "member.degreeLabel": "학위",
   "member.joinedLabel": "입실일",

@@ -757,6 +757,15 @@ PI 전용 컴포넌트를 따로 만들지 마세요.
 
 섹션 제목 틀(위쪽 구분선 + 작은 대문자 제목)은 `person/section-block.astro` 하나입니다.
 
+**책임교수 식별** — `직책·과정` 이 **`책임교수` 또는 옛 값 `지도교수`** 인 행입니다
+(`content-helpers.ts` 의 `isPiPosition`, 값 목록 `PI_POSITIONS`). 문자열로 직접 비교하지 마세요.
+PI 페이지, `/members` 맨 위 카드, 이메일 공개 예외(`publicEmail`)가 모두 이 함수를 씁니다.
+Notion 에서 `지도교수` 선택지를 완전히 없앤 뒤에는 `PI_POSITIONS` 에서 빼도 됩니다.
+
+**`/members` 맨 위 책임교수 카드**(`components/pi-card.astro`) — 사진·이름·직위·연구 주제·
+「프로필 보기 →」(`/members/pi`). 책임교수는 아래 직책별 목록에서는 빠집니다(중복 방지).
+`/members` 를 `/members/pi` 로 리다이렉트하지 않습니다(구성원 전체를 보러 온 사람을 위해).
+
 **수상** — 독립 메뉴·페이지(`/achievements/awards`)를 없애고 지도교수 페이지 맨 아래로
 옮겼습니다(2026-11-26). Awards DB 의 공개 행 중 **`Recipient` 에 지도교수가 들어 있는 행만**,
 날짜 최신순입니다(`lib/person.ts` 의 `awardsOf`, 타입의 `recipientIds`). 0건이면 섹션을

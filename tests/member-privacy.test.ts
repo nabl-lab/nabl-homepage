@@ -41,7 +41,13 @@ test("연구원 행은 이메일·휴대전화를 출력하지 않는다", () =>
   assert.ok(!dumped.includes("010-0000-0000"), "휴대전화가 출력에 남았다");
 });
 
-test("지도교수 행만 publicEmail 로 이메일을 내보낸다", () => {
+test("책임교수 행(새 값)도 publicEmail 로 이메일을 내보낸다", () => {
+  const m = mapMember(memberPage("책임교수", "pi@example.edu"), emptyIndex());
+  assert.ok(m);
+  assert.equal(m.publicEmail, "pi@example.edu");
+});
+
+test("지도교수 행(옛 값)만 publicEmail 로 이메일을 내보낸다", () => {
   const m = mapMember(memberPage("지도교수", "pi@example.edu"), emptyIndex());
   assert.ok(m);
   assert.equal(m.publicEmail, "pi@example.edu");
