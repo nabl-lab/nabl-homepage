@@ -195,6 +195,8 @@ nabl-homepage/
   - `collection: "publications"` — **Notion 데이터베이스 이름**인 항목 (13번 항목 참고)
   - `key: "nav.contact"` — 그 밖의 일반 메뉴 문구 (`en.ts`/`ko.ts` 사전)
   - 둘 다 있으면 `collection` 이 이깁니다. 렌더링은 `navLabel()` 이 처리합니다.
+  - **상위 메뉴 '연구원'** 은 `collection` 이 아니라 `key: "nav.members"` 입니다. 이름을 바꿀 때는
+    `ko-common.ts`/`en-common.ts` 의 `nav.members` 두 줄만 고칩니다(URL `/members` 는 그대로).
 - 드롭다운은 **JS 없이** 동작합니다 (데스크톱: CSS `hover`/`focus-within`,
   모바일: 중첩 `<details>`). 이 방식을 깨지 마세요.
 

@@ -28,7 +28,9 @@ export const NAV: NavNode[] = [
   { key: "nav.home", path: "" },
   { key: "nav.about", path: "/about" },
   {
-    collection: "members",
+    // 상위 메뉴 이름은 Notion DB 이름(collections.ts)이 아니라 ui 사전 nav.members 한 곳에서
+    // 관리한다 — 이름이 바뀌어도 사전 두 줄만 고치면 된다. URL(/members)은 그대로.
+    key: "nav.members",
     path: "/members",
     children: [
       { collection: "piProfile", path: "/members/pi" },
