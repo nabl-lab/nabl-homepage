@@ -94,11 +94,12 @@ export const COLLECTIONS: Record<NotionCollection, CollectionLabel> = {
     label_en: "Site Content",
   },
   piProfile: {
-    // Notion DB 이름은 "지도교수 이력 (PI Profile)" 이다. 그건 DB가 담는 *이력 항목*을
+    // Notion DB 이름은 "책임교수 이력 (PI Profile)" 이다. 그건 DB가 담는 *이력 항목*을
     // 가리키는 말이라 메뉴 이름으로는 어색해서, 방문자에게는 사람을 가리키는 말로 보여 준다.
+    // (2026-12-03 '지도교수' → '책임교수'. EN 은 그대로 Principal Investigator)
     key: "piProfile",
     emoji: "👨‍🏫",
-    label_ko: "지도교수",
+    label_ko: "책임교수",
     label_en: "Principal Investigator",
   },
 };
