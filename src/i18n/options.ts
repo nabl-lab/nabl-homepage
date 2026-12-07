@@ -20,14 +20,8 @@ type LabelMap = Partial<Record<Locale, Record<string, string>>>;
 const SETS = {
   /** members `직책·과정` (한국어 → 영어) */
   memberPosition: {
-    // 옛 값 `지도교수` 도 새 이름 `책임교수` 로 보여 준다 (Notion 값 전환 기간 대비).
-    ko: {
-      책임교수: "책임교수",
-      지도교수: "책임교수",
-    },
     en: {
       책임교수: "Principal Investigator",
-      지도교수: "Principal Investigator",
       연구교수: "Research Professor",
       박사후연구원: "Postdoctoral Researcher",
       박사과정: "PhD Student",

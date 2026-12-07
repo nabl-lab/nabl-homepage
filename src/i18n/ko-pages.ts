@@ -27,7 +27,13 @@ const koPages = {
 
   // Members
   "members.labTitle": "랩 연구원",
-  "members.piProfileLink": "프로필 보기",
+  // 랩 연구원 페이지 섹션 제목 (순서·대상 규칙은 lib/lab-members.ts)
+  "members.section.researchProfessor": "연구교수",
+  "members.section.postdoc": "박사후연구원",
+  "members.section.phd": "박사과정 연구원",
+  "members.section.ms": "석사과정 연구원",
+  "members.section.undergrad": "학부연구생",
+  "members.section.researcher": "연구원",
   "members.lede": "직책별로 정리한 NABL 랩 연구원입니다.",
   "member.degreeLabel": "학위",
   "member.joinedLabel": "입실일",

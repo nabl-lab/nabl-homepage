@@ -42,6 +42,7 @@ import { notionEnabled } from "../config/notion";
 import { pick } from "./notion/fallback";
 import { withResolvedYear } from "./publications";
 import { alumniGroups, currentMembers, unknownStatuses } from "./members";
+import { checkLabPositions } from "./lab-members";
 import { withUniqueSlug } from "./notion/validate";
 import { checkSiteContentKeys } from "./notion/validate-content";
 // 필수 필드가 빈 항목은 여기서 걸러 낸다. 항목 하나 때문에 빌드 전체가 죽지 않게
@@ -88,6 +89,8 @@ for (const u of unknownStatuses(members)) {
 }
 
 export const currentMemberList = currentMembers(members);
+// 랩 연구원 페이지 직책 점검 (비었거나 모르는 값 → "연구원" 섹션 + 경고). 한 번만 부른다.
+checkLabPositions(currentMemberList);
 export const alumni = alumniGroups(members);
 
 /**

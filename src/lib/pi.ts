@@ -6,6 +6,6 @@
 import { members, isPiPosition } from "./content";
 import type { Member } from "./content";
 
-/** PI 멤버. `직책·과정` 이 책임교수(또는 옛 값 지도교수)인 항목. 없으면 null. */
+/** PI 멤버. `직책·과정` 이 책임교수인 항목. 없으면 null. */
 export const pi: Member | null =
   members.find((m) => isPiPosition(m.position)) ?? null;

@@ -30,7 +30,13 @@ const enPages = {
 
   // Members
   "members.labTitle": "Lab Members",
-  "members.piProfileLink": "View profile",
+  // 랩 연구원 페이지 섹션 제목 (순서·대상 규칙은 lib/lab-members.ts)
+  "members.section.researchProfessor": "Research Professors",
+  "members.section.postdoc": "Postdoctoral Researchers",
+  "members.section.phd": "Ph.D. Students",
+  "members.section.ms": "M.S. Students",
+  "members.section.undergrad": "Undergraduate Researchers",
+  "members.section.researcher": "Researchers",
   "members.lede": "NABL lab members, grouped by role.",
   "member.degreeLabel": "Degrees",
   "member.joinedLabel": "Joined",

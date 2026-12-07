@@ -35,7 +35,7 @@ const memberWithLinks = (
 // ── 직위 폴백 ──────────────────────────────────────────────────
 
 test("Position 이 있으면 그것을 쓴다", () => {
-  assert.equal(positionLine("생명정보공학과 교수", "지도교수"), "생명정보공학과 교수");
+  assert.equal(positionLine("생명정보공학과 교수", "책임교수"), "생명정보공학과 교수");
 });
 
 test("Position 이 비면 직책·과정 라벨로 폴백한다", () => {

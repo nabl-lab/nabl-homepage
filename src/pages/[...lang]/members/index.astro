@@ -1,70 +1,39 @@
 ---
-// 구성원 (/members · /ko/members).
-// 맨 위 책임교수 카드 → 현재 구성원(직책별 섹션) → 맨 아래 Alumni.
-// 책임교수는 카드로만 보여 주고 직책 섹션에서는 뺀다 (중복 방지). 상세는 /members/pi.
-// 메뉴에서 '구성원'을 누른 사람이 교수님을 먼저 보게 하려는 배치다 (/members/pi 로
-// 리다이렉트하지 않는다 — 구성원 전체를 보러 온 사람이 한 번 더 눌러야 하므로).
+// 랩 연구원 (/members · /ko/members).
+// 유형별 섹션: 연구교수 → 박사후연구원 → 박사과정 → 석사과정 → 학부연구생 → 연구원.
+// 책임교수는 /members/pi, 졸업생은 /members/alumni 에만 나온다 (이 페이지에는 없다).
+// 누가 어느 섹션에 들어가는지, 0명인 섹션을 숨기는 규칙은 lib/lab-members.ts.
 //
-// 현재 구성원 / Alumni 는 Notion `구성원 상태` 로 갈린다 (lib/members.ts).
-// 졸업생이 현재 구성원 목록에 섞이지 않게 반드시 currentMemberList 를 쓴다.
+// 졸업생이 섞이지 않게 반드시 currentMemberList(구성원 상태 기준)에서 출발한다.
 import BaseLayout from "../../../layouts/base-layout.astro";
 import PageHeader from "../../../components/page-header.astro";
 import Section from "../../../components/section.astro";
 import MemberCard from "../../../components/member-card.astro";
-import PiCard from "../../../components/pi-card.astro";
-import AlumniList from "../../../components/alumni-list.astro";
 import EmptyState from "../../../components/empty-state.astro";
-import {
-  currentMemberList,
-  alumni,
-  sortMembers,
-  groupByPosition,
-  isPiPosition,
-} from "../../../lib/content";
-import { pi } from "../../../lib/pi";
-import {
-  pageLocale,
-  localePaths,
-  useTranslations,
-  optionLabel,
-} from "../../../i18n/utils";
+import { currentMemberList } from "../../../lib/content";
+import { labMemberSections } from "../../../lib/lab-members";
+import { pageLocale, localePaths, useTranslations } from "../../../i18n/utils";
 
 export const getStaticPaths = localePaths;
 
 const lang = pageLocale(Astro.params.lang);
 const t = useTranslations(lang);
-const groups = groupByPosition(sortMembers(currentMemberList)).filter(
-  (g) => !isPiPosition(g.position),
-);
-
-// 직책 표기: 매핑에 있으면 번역, 없으면(새 직책) 원문 그대로.
-const positionLabel = (position: string): string =>
-  optionLabel("memberPosition", position, lang);
+const sections = labMemberSections(currentMemberList);
 ---
 
-<BaseLayout
-  lang={lang}
-  title={t("members.labTitle")}
-  description={t("members.lede")}
->
+<BaseLayout lang={lang} title={t("members.labTitle")} description={t("members.lede")}>
   <PageHeader title={t("members.labTitle")} lede={t("members.lede")} />
 
   {
-    pi && (
+    sections.length === 0 && (
       <Section>
-        <PiCard member={pi} lang={lang} />
+        <EmptyState lang={lang} />
       </Section>
     )
   }
-
-  {groups.length === 0 && (
-    <Section>
-      <EmptyState lang={lang} />
-    </Section>
-  )}
   {
-    groups.map((g) => (
-      <Section title={positionLabel(g.position)}>
+    sections.map((g) => (
+      <Section title={t(g.section.key)}>
         <div class="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
           {g.items.map((m) => (
             <MemberCard member={m} lang={lang} />
@@ -72,14 +41,5 @@ const positionLabel = (position: string): string =>
         </div>
       </Section>
     ))
-  }
-
-  {
-    /* Alumni — 0명이면 섹션 자체를 렌더하지 않는다 (빈 제목이 남지 않게). */
-    alumni.length > 0 && (
-      <Section id="alumni" title={t("alumni.title")} muted>
-        <AlumniList groups={alumni} lang={lang} />
-      </Section>
-    )
   }
 </BaseLayout>

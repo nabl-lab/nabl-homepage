@@ -2,8 +2,8 @@
  * 구성원 개인정보 단위 테스트 — 매퍼가 연구원 이메일·휴대전화를 내보내지 않는지.
  *
  * 연구원 `e-mail` / `Mobile` 은 노션 내부용이다. 화면에서 숨기는 게 아니라 **매퍼 출력에
- * 아예 없어야** 빌드된 HTML·JS·JSON 어디에도 남지 않는다. 지도교수 행만 이메일을
- * `publicEmail` 로 내보낸다 (지도교수 페이지 연락처).
+ * 아예 없어야** 빌드된 HTML·JS·JSON 어디에도 남지 않는다. 책임교수 행만 이메일을
+ * `publicEmail` 로 내보낸다 (책임교수 페이지 연락처).
  *
  * 실행: npm test
  */
@@ -41,15 +41,15 @@ test("연구원 행은 이메일·휴대전화를 출력하지 않는다", () =>
   assert.ok(!dumped.includes("010-0000-0000"), "휴대전화가 출력에 남았다");
 });
 
-test("책임교수 행(새 값)도 publicEmail 로 이메일을 내보낸다", () => {
+test("책임교수 행만 publicEmail 로 이메일을 내보낸다", () => {
   const m = mapMember(memberPage("책임교수", "pi@example.edu"), emptyIndex());
   assert.ok(m);
   assert.equal(m.publicEmail, "pi@example.edu");
+  assert.ok(!JSON.stringify(m).includes("010-0000-0000"), "휴대전화가 출력에 남았다");
 });
 
-test("지도교수 행(옛 값)만 publicEmail 로 이메일을 내보낸다", () => {
+test("옛 값 지도교수는 더 이상 책임교수로 보지 않는다 (Notion 선택지 삭제됨)", () => {
   const m = mapMember(memberPage("지도교수", "pi@example.edu"), emptyIndex());
   assert.ok(m);
-  assert.equal(m.publicEmail, "pi@example.edu");
-  assert.ok(!JSON.stringify(m).includes("010-0000-0000"), "휴대전화가 출력에 남았다");
+  assert.equal(m.publicEmail, "");
 });

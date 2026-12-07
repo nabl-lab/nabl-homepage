@@ -60,7 +60,6 @@ export function localized(
  */
 export const POSITION_ORDER = [
   "책임교수",
-  "지도교수", // 옛 이름. Notion 값 전환 기간 동안 같이 인식한다 (PI_POSITIONS)
   "연구교수",
   "박사후연구원",
   "박사과정",
@@ -71,10 +70,10 @@ export const POSITION_ORDER = [
 ] as const;
 
 /**
- * 책임교수(PI)를 가리키는 직책 값. 새 이름 `책임교수` 와 옛 이름 `지도교수` 를 **둘 다** 인식한다
- * (Notion 값을 바꾸는 동안 어느 쪽이든 PI 로 본다). PI 판별은 반드시 isPiPosition 을 쓴다.
+ * 책임교수(PI)를 가리키는 직책 값. PI 판별은 반드시 isPiPosition 을 쓴다.
+ * (옛 값 `지도교수` 는 2026-12-07 Notion 선택지에서 삭제되어 더 이상 인식하지 않는다.)
  */
-export const PI_POSITIONS: readonly string[] = ["책임교수", "지도교수"];
+export const PI_POSITIONS: readonly string[] = ["책임교수"];
 
 export function isPiPosition(position: string): boolean {
   return PI_POSITIONS.includes(position);
