@@ -164,19 +164,12 @@
 붙으며, 그 안에서는 시작일 내림차순입니다. 정렬·기간 표시 규칙은
 `src/lib/projects.ts` 에 있고 `npm test` 가 지킵니다.
 
-### achievements-etc.ts — 기타 성과 (초청강연·저서·언론 등)
+### achievements-etc.ts — 기타 성과 (Notion 미연동 폴백)
 
-**지금은 빈 배열입니다** (예시 5건은 실데이터처럼 보여 지웠습니다). 형식 예시는 파일 안
-주석에 있습니다. 비어 있으면 화면에 "준비 중입니다 / Coming soon." 이 나옵니다.
-대응 Notion DB 가 없어 이 파일이 유일한 출처입니다.
-
-| 필드 | 설명 |
-| --- | --- |
-| `id` | 식별자 |
-| `kind` / `kind_ko` | 종류 (예: Invited Talk / 초청 강연) |
-| `title` / `title_ko` | 제목 |
-| `venue` / `venue_ko` | 장소·매체 |
-| `date` | 날짜 (`YYYY-MM-DD`) — 연도별 그룹에 쓰임 |
+실제 데이터는 Notion 「기타 성과 (Other Achievements)」 DB 에서 옵니다
+(`NOTION_OTHER_ACHIEVEMENTS_DATA_SOURCE_ID`). 이 파일은 **빈 배열 폴백**이고,
+비어 있으면 화면에 "준비 중입니다 / Coming soon." 이 나옵니다.
+필드는 `src/lib/work-types.ts` 의 `EtcItem` 을 보세요.
 
 
 필드 구조는 `src/lib/content-types.ts` 의 `About` / `PiProfile` 타입을 참고하세요.

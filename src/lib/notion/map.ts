@@ -15,3 +15,4 @@ export * from "./map-work";
 export * from "./map-research";
 export * from "./map-news";
 export * from "./map-content";
+export * from "./map-other";

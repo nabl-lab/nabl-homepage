@@ -79,6 +79,12 @@ const koPages = {
   "research.projectPresent": "진행 중",
   "research.tabsLabel": "연구 과제 분류",
   "etc.empty": "준비 중입니다.",
+  // 기타 성과 섹션 제목 (순서·규칙은 lib/other-achievements.ts)
+  "etc.section.techTransfer": "기술이전",
+  "etc.section.talks": "초청강연",
+  "etc.section.books": "저서",
+  "etc.section.media": "언론보도",
+  "etc.section.others": "기타",
   "research.tab.national": "국가연구과제",
   "research.tab.nationalCompleted": "완료국가과제",
   "research.tab.other": "기타과제",

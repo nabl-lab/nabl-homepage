@@ -84,6 +84,12 @@ const enPages = {
   "research.projectPresent": "Present",
   "research.tabsLabel": "Project categories",
   "etc.empty": "Coming soon.",
+  // 기타 성과 섹션 제목 (순서·규칙은 lib/other-achievements.ts)
+  "etc.section.techTransfer": "Technology Transfer",
+  "etc.section.talks": "Invited Talks",
+  "etc.section.books": "Books",
+  "etc.section.media": "Media",
+  "etc.section.others": "Others",
   "research.tab.national": "National R&D Projects",
   "research.tab.nationalCompleted": "Completed National Projects",
   "research.tab.other": "Other Projects",

@@ -235,6 +235,15 @@ nabl-homepage/
   - 섹션 안: `홈페이지 순서` 오름차순 → 비면 뒤, 같으면 한국어 이름순.
   - 직책이 비었거나 목록에 없는 값 → "연구원" 섹션 + 빌드 경고(`checkLabPositions`).
 
+### 기타 성과 (`/achievements/etc`)
+- Notion 「기타 성과 (Other Achievements)」 DB, 환경변수 `NOTION_OTHER_ACHIEVEMENTS_DATA_SOURCE_ID`.
+  속성명은 `notion/schema-other.ts`, 매퍼는 `notion/map-other.ts`, 섹션 규칙은 `lib/other-achievements.ts`
+  (`tests/other-achievements.test.ts`).
+- 섹션 `Category` 순서: 기술이전 → 초청강연 → 저서 → 언론보도 → 기타. 0건 섹션은 제목까지 숨기고,
+  전부 0건일 때만 "준비 중". 섹션 안은 `Date` 내림차순 → `Order` 오름차순. 모르는 Category → 기타 + 경고.
+- **내부용 칸 `Transfer_type`·`Contract_period`·`Note`·`Related_patents` 는 매퍼가 읽지 않습니다.**
+  화면에서 숨기는 게 아니라 읽지 않아야 빌드 결과에 남지 않습니다. 새 칸을 쓸 때도 이 원칙을 지키세요.
+
 ---
 
 ## 12. SEO · 사이트 기본 정보

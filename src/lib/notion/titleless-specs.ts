@@ -9,6 +9,7 @@ import { P_MEMBERS, P_PI_PROFILE } from "./schema-people.ts";
 import { P_RESEARCH, P_PROJECTS, P_PUBLICATIONS, P_PATENTS, P_AWARDS } from "./schema-work.ts";
 import { P_NEWS, P_RESOURCES } from "./schema-news.ts";
 import { P_SITE_CONTENT } from "./schema-content.ts";
+import { P_OTHER } from "./schema-other.ts";
 
 /**
  * 컬렉션별 설정.
@@ -87,6 +88,13 @@ export const SPECS = {
     titleProps: [P_RESOURCES.title, P_RESOURCES.titleKo],
     fieldLabel: `${P_RESOURCES.title} / ${P_RESOURCES.titleKo}`,
     slug: P_RESOURCES.slug,
+  },
+  otherAchievements: {
+    label: "Other Achievements",
+    publish: P_OTHER.publish,
+    titleProps: [P_OTHER.title, P_OTHER.titleKo],
+    fieldLabel: `${P_OTHER.title} / ${P_OTHER.titleKo}`,
+    date: P_OTHER.date,
   },
 } as const satisfies Record<string, TitlelessSpec>;
 

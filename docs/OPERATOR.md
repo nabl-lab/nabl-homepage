@@ -60,6 +60,7 @@ Notion 데이터베이스에서 가져옵니다. 홈페이지 파일을 열어 �
 | 📄 논문 | 연구성과 › 논문 페이지 (`/achievements/publications`) |
 | 🧾 특허 | 연구성과 › 특허 페이지 |
 | 🏆 수상 | 책임교수 페이지 맨 아래 「수상」 — **`Recipient` 에 책임교수가 들어 있고 Publish 가 켜진 행만** 나옵니다. 한 건도 없으면 그 섹션이 사라집니다 |
+| 기타 성과 (Other Achievements) | 연구성과 › 기타 페이지 (`/achievements/etc`) — 기술이전·초청강연·저서·언론보도·기타 섹션 |
 | 📰 소식 | 소식 목록, 소식 상세 페이지 |
 | 📂 공개 자료 | (페이지 준비 중) |
 
@@ -91,7 +92,8 @@ Netlify 에 Notion 접속 정보가 들어 있어야 합니다. 이미 설정돼
 
 Netlify → 사이트 선택 → **Site configuration** → **Environment variables**
 
-여기에 `NOTION_TOKEN` 과 `NOTION_..._DATA_SOURCE_ID` 아홉 개가 있어야 합니다.
+여기에 `NOTION_TOKEN` 과 `NOTION_..._DATA_SOURCE_ID` 열한 개가 있어야 합니다
+(`.env.example` 의 목록과 같습니다. 2026-12-07 에 `NOTION_OTHER_ACHIEVEMENTS_DATA_SOURCE_ID` 추가).
 **이 값들은 비밀입니다.** 메신저·이메일·문서에 붙여 넣지 마세요.
 필요한 키 이름 목록은 저장소의 `.env.example` 에 설명과 함께 있습니다 (값은 비어 있습니다).
 
@@ -254,6 +256,18 @@ Netlify → 사이트 선택 → **Site configuration** → **Environment variab
 `Start_date` 를 고치세요. (두 속성은 Notion 에 남아 있지만 홈페이지가 보지 않습니다.)
 
 과제 페이지 본문의 "연차 기록" 토글은 내부 관리용이라 홈페이지에 나오지 않습니다.
+
+### 기술이전·초청강연 등을 올릴 때 — 「기타 성과」 DB
+
+- `Category` 로 섹션이 나뉩니다: 기술이전 → 초청강연 → 저서 → 언론보도 → 기타.
+  **한 건도 공개되지 않은 섹션은 제목까지 안 보입니다.** 모두 0건이면 "준비 중입니다." 가 나옵니다.
+- 화면에 나오는 칸: `Title`/`Title_ko`, `Date`(2024.12 처럼 연·월만), `Organization`/`Organization_ko`,
+  `Tech_type`(특허·노하우 작은 태그). 영문 칸이 비면 한글이 대신 나옵니다.
+- **나오지 않는 칸(내부용):** `Transfer_type`, `Contract_period`, `Note`, `Related_patents`.
+  홈페이지가 읽지도 않으므로 계약 정보를 적어 두어도 됩니다.
+- 순서는 `Date` 최신순, 같은 날짜면 `Order` 숫자가 작은 쪽이 먼저입니다.
+- `Category` 를 비워 두면 "기타" 섹션에 나오고 빌드 로그에 경고가 남습니다.
+- 제목(`Title`·`Title_ko` 둘 다 빔)이나 `Date` 가 비면 그 항목은 빠집니다(`[skip]` 로그).
 
 ### 항목을 숨기고 싶을 때
 

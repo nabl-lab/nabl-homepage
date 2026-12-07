@@ -31,6 +31,10 @@ const SETS = {
       행정: "Administrative Staff",
     },
   },
+  /** 기타 성과 `Tech_type` (한국어 → 영어). 기술이전 항목의 작은 태그. */
+  otherTechType: {
+    en: { 특허: "Patent", 노하우: "Know-how" },
+  },
   /** members `구성원 상태` (가운뎃점 U+00B7) */
   memberStatus: {
     en: {

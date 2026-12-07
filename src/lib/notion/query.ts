@@ -1,14 +1,14 @@
 /**
  * Notion 조회 오케스트레이터.
  *
- * 9개 DB 를 **한 번씩만** 불러온 뒤, 공개된 항목으로 relation 인덱스를 만들고
+ * 모든 DB 를 **한 번씩만** 불러온 뒤, 공개된 항목으로 relation 인덱스를 만들고
  * 그 인덱스를 매퍼에 넘긴다 (행마다 개별 조회하지 않는다).
  * 오류는 잡지 않고 그대로 던져 빌드를 실패시킨다. 빈 배열은 정상이다.
  */
-import type { Member, ResearchArea, ResearchProject, Publication, Patent, Award, NewsItem, Resource, PiEntry, SiteContentEntry } from "../content-types";
+import type { Member, ResearchArea, ResearchProject, Publication, Patent, Award, NewsItem, Resource, PiEntry, SiteContentEntry, EtcItem } from "../content-types";
 import { queryAllRows, type NotionPage } from "./client";
 // 속성명은 배럴 schema.ts 하나로 가져온다 (schema-people / -work / -news).
-import { P_MEMBERS, PI_SECTION, P_RESEARCH, P_PROJECTS, P_PUBLICATIONS, P_PATENTS, P_AWARDS, P_NEWS, P_RESOURCES, P_SITE_CONTENT } from "./schema";
+import { P_MEMBERS, PI_SECTION, P_RESEARCH, P_PROJECTS, P_PUBLICATIONS, P_PATENTS, P_AWARDS, P_NEWS, P_RESOURCES, P_SITE_CONTENT, P_OTHER } from "./schema";
 // 매퍼는 배럴 map.ts 하나로 가져온다 (실제 파일은 map-people / map-work / map-news).
 import {
   mapMember,
@@ -23,6 +23,7 @@ import {
   mapNews,
   mapSiteContent,
   mapResource,
+  mapOtherAchievement,
 } from "./map";
 import { checkSlugs } from "./validate";
 import { checkAllTitleless } from "./titleless";
@@ -48,6 +49,7 @@ export interface NotionContent {
   piCareer: PiEntry[] | null;
   piActivities: PiEntry[] | null;
   siteContent: SiteContentEntry[] | null;
+  otherAchievements: EtcItem[] | null;
 }
 
 /** null = 해당 DS 가 설정되지 않음 → 호출부에서 JSON 폴백 */
@@ -64,7 +66,7 @@ function mapped<T>(
 
 export async function loadAll(): Promise<NotionContent> {
   // prettier-ignore
-  const [mRows, rRows, pjRows, pbRows, ptRows, awRows, nwRows, rsRows, piRows, scRows] =
+  const [mRows, rRows, pjRows, pbRows, ptRows, awRows, nwRows, rsRows, piRows, scRows, oaRows] =
     await Promise.all([
       queryAllRows("members"),
       queryAllRows("research"),
@@ -76,6 +78,7 @@ export async function loadAll(): Promise<NotionContent> {
       queryAllRows("resources"),
       queryAllRows("piProfile"),
       queryAllRows("siteContent"),
+      queryAllRows("otherAchievements"),
     ]);
 
   // relation 인덱스 (담는 범위는 notion/types.ts 주석 참고)
@@ -90,7 +93,7 @@ export async function loadAll(): Promise<NotionContent> {
   // prettier-ignore
   checkAllTitleless({ members: mRows, piProfile: piRows, research: rRows, projects: pjRows,
     publications: pbRows, patents: ptRows, awards: awRows, news: nwRows, resources: rsRows,
-    siteContent: scRows });
+    siteContent: scRows, otherAchievements: oaRows });
 
   const members = mapped(mRows, P_MEMBERS.publish, (p) => mapMember(p, index));
   // 연구 분야 경고는 **현재 구성원만** 본다. 졸업생은 분야를 연결하지 않는 게 정상이라
@@ -138,6 +141,7 @@ export async function loadAll(): Promise<NotionContent> {
     awards: mapped(awRows, P_AWARDS.publish, (p) => mapAward(p, index)),
     news,
     siteContent: mapped(scRows, P_SITE_CONTENT.publish, mapSiteContent),
+    otherAchievements: mapped(oaRows, P_OTHER.publish, mapOtherAchievement),
     resources,
     piEducation: piBy(PI_SECTION.education),
     piCareer: piBy(PI_SECTION.career),

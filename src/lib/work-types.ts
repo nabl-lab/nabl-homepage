@@ -111,14 +111,22 @@ export interface Award {
   year: number;
 }
 
-/** 기타 성과 (초청강연·저서·언론 등, src/data/achievements-etc.ts) */
+/**
+ * 기타 성과 (기술이전·초청강연·저서·언론보도·기타) — Notion 「기타 성과」 DB.
+ * 내부용 칸(거래 유형·계약 기간·메모·관련 특허)은 일부러 담지 않는다 (map-other.ts).
+ */
 export interface EtcItem {
   id: string;
-  kind: string;
-  kind_ko: string;
   title: string;
   title_ko: string;
-  venue: string;
-  venue_ko: string;
+  /** Notion `Category` 값 그대로 (기술이전 / 초청강연 / 저서 / 언론보도 / 기타). */
+  category: string;
+  /** YYYY-MM-DD. 화면에는 YYYY.MM. */
   date: string;
+  organization: string;
+  organization_ko: string;
+  /** 특허 / 노하우 (기술이전만). 비면 태그 없음. */
+  techType: string;
+  /** 같은 날짜일 때 순서. 비면 뒤로. */
+  order: number | null;
 }

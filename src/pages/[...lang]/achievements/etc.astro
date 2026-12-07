@@ -1,59 +1,87 @@
 ---
-// 기타 성과 (/achievements/etc · /ko/achievements/etc). 초청강연·저서·언론 등. 연도별 그룹.
-// 데이터는 src/data/achievements-etc.ts (지금은 비어 있음 → "준비 중" 안내).
+// 기타 성과 (/achievements/etc · /ko/achievements/etc).
+// 데이터는 Notion 「기타 성과」 DB. Category 별 섹션: 기술이전 → 초청강연 → 저서 → 언론보도 → 기타.
+// 0건 섹션은 제목까지 숨기고, 전부 0건일 때만 "준비 중입니다." (규칙은 lib/other-achievements.ts).
+// 줄 모양: 왼쪽 날짜(YYYY.MM) | 제목(굵게) / 기관 · [특허·노하우 태그]. 760px 이하는 날짜가 제목 위로.
 import BaseLayout from "../../../layouts/base-layout.astro";
 import PageHeader from "../../../components/page-header.astro";
 import Section from "../../../components/section.astro";
-import YearGroup from "../../../components/year-group.astro";
 import EmptyState from "../../../components/empty-state.astro";
-import { achievementsEtc, groupByYear, localizedText } from "../../../lib/content";
-import {
-  pageLocale,
-  localePaths,
-  useTranslations,
-} from "../../../i18n/utils";
+import { achievementsEtc, localizedText } from "../../../lib/content";
+import { OTHER_SECTION_KEY, otherSections, yearMonth } from "../../../lib/other-achievements";
+import { pageLocale, localePaths, useTranslations, optionLabel } from "../../../i18n/utils";
 
 export const getStaticPaths = localePaths;
 
 const lang = pageLocale(Astro.params.lang);
 const t = useTranslations(lang);
-const groups = groupByYear(achievementsEtc);
+const sections = otherSections(achievementsEtc).map((g) => ({
+  title: t(OTHER_SECTION_KEY[g.category]),
+  rows: g.items.map((x) => ({
+    id: x.id,
+    date: yearMonth(x.date),
+    title: localizedText(x, "title", lang),
+    // localizedText 가 양방향 폴백 — 영문 기관명이 비면 한글이 나온다.
+    org: localizedText(x, "organization", lang),
+    tag: x.techType ? optionLabel("otherTechType", x.techType, lang) : "",
+  })),
+}));
 ---
 
 <BaseLayout lang={lang} title={t("nav.achievements.etc")}>
   <PageHeader title={t("nav.achievements.etc")} />
 
-  <Section>
-    {groups.length === 0 && <EmptyState lang={lang} message={t("etc.empty")} />}
-    <div class="flex flex-col gap-2">
-      {
-        groups.map((group) => (
-          <YearGroup year={group.year}>
-            <ul class="divide-y divide-line">
-              {group.items.map((item) => {
-                const title = localizedText(item, "title", lang);
-                const kind = localizedText(item, "kind", lang);
-                const venue = localizedText(item, "venue", lang);
-                return (
-                  title && (
-                    <li class="py-3">
-                      <p class="font-medium text-ink">
-                        {kind && (
-                          <span class="text-ink-muted">{kind} — </span>
-                        )}
-                        {title}
-                      </p>
-                      {venue && (
-                        <p class="text-sm text-ink-muted">{venue}</p>
-                      )}
-                    </li>
-                  )
-                );
-              })}
-            </ul>
-          </YearGroup>
-        ))
-      }
-    </div>
-  </Section>
+  {
+    sections.length === 0 && (
+      <Section>
+        <EmptyState lang={lang} message={t("etc.empty")} />
+      </Section>
+    )
+  }
+  {
+    sections.map((s) => (
+      <Section>
+        <h2 class="mb-6 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
+          {s.title}
+          <span class="ml-2 text-lg font-medium text-ink-subtle tabular-nums">{s.rows.length}</span>
+        </h2>
+        <ul class="divide-y divide-line border-y border-line">
+          {s.rows.map((r) => (
+            <li class="etc-row py-3">
+              <span class="text-sm text-ink-muted tabular-nums">{r.date}</span>
+              <div class="min-w-0">
+                <p class="font-semibold text-ink">{r.title}</p>
+                {(r.org || r.tag) && (
+                  <p class="mt-0.5 flex flex-wrap items-center gap-x-2 text-sm text-ink-muted">
+                    {r.org && <span>{r.org}</span>}
+                    {r.org && r.tag && <span aria-hidden="true">·</span>}
+                    {r.tag && (
+                      <span class="rounded border border-line px-1.5 py-0.5 text-xs font-semibold">
+                        {r.tag}
+                      </span>
+                    )}
+                  </p>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Section>
+    ))
+  }
 </BaseLayout>
+
+<style>
+  /* 넓은 화면: 날짜 | 내용 두 칸. 760px 이하: 날짜가 제목 위로 (한 칸). */
+  .etc-row {
+    display: grid;
+    gap: 0.25rem;
+  }
+  @media (min-width: 761px) {
+    .etc-row {
+      grid-template-columns: 5.5rem 1fr;
+      gap: 1rem;
+      align-items: baseline;
+    }
+  }
+</style>

@@ -43,6 +43,7 @@ import { pick } from "./notion/fallback";
 import { withResolvedYear } from "./publications";
 import { alumniGroups, currentMembers, unknownStatuses } from "./members";
 import { checkLabPositions } from "./lab-members";
+import { checkOtherCategories } from "./other-achievements";
 import { withUniqueSlug } from "./notion/validate";
 import { checkSiteContentKeys } from "./notion/validate-content";
 // 필수 필드가 빈 항목은 여기서 걸러 낸다. 항목 하나 때문에 빌드 전체가 죽지 않게
@@ -119,9 +120,9 @@ export const news = completeNews(pick("news", notion?.news, newsData as NewsItem
 export const resources = completeResources(
   pick("resources", notion?.resources, [] as Resource[]),
 );
-// Notion 미연동 — 이 목록만 src/data/achievements-etc.ts 를 쓴다 (지금은 빈 배열).
-// 대응 Notion DB 가 없다. 비어 있으면 Etc 페이지에 "준비 중" 안내가 나온다.
-export const achievementsEtc = completeEtc(etcData);
+// 기타 성과 — Notion 「기타 성과」 DB. 미설정이면 src/data/achievements-etc.ts(빈 배열) → "준비 중".
+export const achievementsEtc = completeEtc(pick("otherAchievements", notion?.otherAchievements, etcData));
+checkOtherCategories(achievementsEtc);
 export const researchAreas = completeResearch(
   pick("research", notion?.researchAreas, researchData.areas as ResearchArea[]),
 );

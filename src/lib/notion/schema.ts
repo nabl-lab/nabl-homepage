@@ -15,3 +15,4 @@ export * from "./schema-people";
 export * from "./schema-work";
 export * from "./schema-news";
 export * from "./schema-content";
+export * from "./schema-other";

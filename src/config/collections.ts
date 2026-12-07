@@ -64,6 +64,13 @@ export const COLLECTIONS: Record<NotionCollection, CollectionLabel> = {
     label_en: "Patents",
   },
   awards: { key: "awards", emoji: "🏆", label_ko: "수상", label_en: "Awards" },
+  // Notion DB 「기타 성과 (Other Achievements)」. 메뉴 문구는 nav.achievements.etc(기타 / Etc.).
+  otherAchievements: {
+    key: "otherAchievements",
+    emoji: "🏅",
+    label_ko: "기타 성과",
+    label_en: "Other Achievements",
+  },
   research: {
     // Notion DB 이름은 "연구 분야 (Research)" 지만, 영문 상위 메뉴가 이미 "Research"
     // 라서 그대로 쓰면 메뉴에 Research 가 두 번 나온다. 그래서 "Research Areas".
