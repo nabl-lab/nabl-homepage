@@ -14,7 +14,7 @@ const enCommon = {
   // 주 메뉴 (구조는 src/i18n/nav.ts, 문구는 여기)
   "nav.home": "Home",
   "nav.about": "About",
-  // 상위 메뉴 '연구원' 이름. 바꿀 때는 이 줄과 ko 쪽만 고친다.
+  // 상위 메뉴 '구성원' 이름. 바꿀 때는 이 줄과 ko 쪽만 고친다.
   "nav.members": "Members",
   "nav.research": "Research",
   "nav.research.scope": "Research Scope",

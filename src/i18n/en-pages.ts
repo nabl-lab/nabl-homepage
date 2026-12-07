@@ -29,10 +29,9 @@ const enPages = {
   "about.missionTitle": "Our goal",
 
   // Members
-  "members.title": "Members",
-  "members.currentTitle": "Current Members",
+  "members.labTitle": "Lab Members",
   "members.piProfileLink": "View profile",
-  "members.lede": "Current members of NABL, grouped by role.",
+  "members.lede": "NABL lab members, grouped by role.",
   "member.degreeLabel": "Degrees",
   "member.joinedLabel": "Joined",
 
@@ -41,7 +40,7 @@ const enPages = {
   "alumni.phdGroup": "Ph.D. Alumni",
   "alumni.msGroup": "M.S. Alumni",
   "alumni.lede": "Former members of NABL, by degree program.",
-  "alumni.backToMembers": "← Current members",
+  "alumni.backToMembers": "← Lab Members",
 
   // PI (책임교수) 페이지
   "pi.pageTitle": "Principal Investigator",

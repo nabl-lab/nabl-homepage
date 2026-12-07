@@ -34,7 +34,7 @@ export const NAV: NavNode[] = [
     path: "/members",
     children: [
       { collection: "piProfile", path: "/members/pi" },
-      { key: "members.currentTitle", path: "/members", exact: true },
+      { key: "members.labTitle", path: "/members", exact: true },
       { key: "alumni.title", path: "/members/alumni" },
     ],
   },

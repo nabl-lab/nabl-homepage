@@ -12,8 +12,8 @@ const koCommon = {
   // 주 메뉴 (구조는 src/i18n/nav.ts, 문구는 여기)
   "nav.home": "홈",
   "nav.about": "연구실 소개",
-  // 상위 메뉴 '연구원' 이름 (결정 대기 — 권장안 "구성원"). 바꿀 때는 이 줄과 en 쪽만 고친다.
-  "nav.members": "연구원",
+  // 상위 메뉴 '구성원' 이름 (2026-12-07 '연구원' → '구성원'). 바꿀 때는 이 줄과 en 쪽만 고친다.
+  "nav.members": "구성원",
   "nav.research": "연구",
   "nav.research.scope": "연구 범위",
   "nav.achievements": "연구성과",

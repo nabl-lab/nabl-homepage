@@ -26,10 +26,9 @@ const koPages = {
   "about.missionTitle": "연구 목표",
 
   // Members
-  "members.title": "구성원",
-  "members.currentTitle": "현재 구성원",
+  "members.labTitle": "랩 연구원",
   "members.piProfileLink": "프로필 보기",
-  "members.lede": "직책별로 정리한 NABL 현재 구성원입니다.",
+  "members.lede": "직책별로 정리한 NABL 랩 연구원입니다.",
   "member.degreeLabel": "학위",
   "member.joinedLabel": "입실일",
 
@@ -38,7 +37,7 @@ const koPages = {
   "alumni.phdGroup": "Ph.D. Alumni",
   "alumni.msGroup": "M.S. Alumni",
   "alumni.lede": "학위 과정별로 정리한 NABL 졸업생입니다.",
-  "alumni.backToMembers": "← 현재 구성원",
+  "alumni.backToMembers": "← 랩 연구원",
 
   // PI (책임교수) 페이지
   "pi.pageTitle": "책임교수",
