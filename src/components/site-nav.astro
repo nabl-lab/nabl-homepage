@@ -1,6 +1,11 @@
 ---
 // 데스크톱 주 메뉴. 메뉴 구조는 src/i18n/nav.ts 에서 읽고 여기서는 렌더링만 한다.
-// 하위 메뉴는 CSS hover / 키보드 포커스만으로 펼친다 (JS 없음).
+//
+// 하위 메뉴가 있는 상위 항목(구성원·연구·연구성과)은 **링크가 아니라 버튼**이다.
+// 눌러도 페이지가 바뀌지 않고 하위 메뉴만 열고 닫는다 (2026-12-07).
+//   - 마우스: 올리면 열린다 (CSS hover — JS 없이도 동작)
+//   - 클릭 · Enter · Space: 열기/닫기 (src/scripts/nav-menu.ts 가 aria-expanded 를 바꾼다)
+//   - 다른 곳 클릭 · Esc · Tab 으로 항목 밖으로 나가면 닫힌다
 // 부모→자식으로 마우스가 이동할 때 닫히지 않도록, 드롭다운을 부모 바로 아래에
 // 붙이고(top-full) 위쪽 여백을 투명 padding(pt-2)으로 채워 dead space 를 없앤다.
 import { NAV, isNavActive, navLabel } from "../i18n/nav";
@@ -13,52 +18,78 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const here = Astro.url.pathname;
+
+const topClass = (active: boolean) => [
+  "flex items-center gap-1 border-b-2 py-1 hover:text-brand",
+  active ? "border-brand font-semibold text-brand" : "border-transparent text-ink",
+];
 ---
 
 <ul class="flex items-center gap-6 text-sm">
   {
-    NAV.map((item) => {
+    NAV.map((item, i) => {
       const active = isNavActive(here, lang, item);
+      const label = navLabel(item, lang, t);
+      if (!item.children) {
+        return (
+          <li>
+            <a
+              href={withLocale(lang, item.path)}
+              aria-current={active ? "page" : undefined}
+              class:list={topClass(active)}
+            >
+              {label}
+            </a>
+          </li>
+        );
+      }
+      const menuId = `nav-sub-${i}`;
       return (
-        <li class="group relative">
-          <a
-            href={withLocale(lang, item.path)}
-            aria-current={active ? "page" : undefined}
-            class:list={[
-              "block border-b-2 py-1 hover:text-brand",
-              active
-                ? "border-brand font-semibold text-brand"
-                : "border-transparent text-ink",
-            ]}
+        <li class="group relative" data-nav-item>
+          <button
+            type="button"
+            aria-expanded="false"
+            aria-controls={menuId}
+            data-nav-toggle
+            class:list={["cursor-pointer", ...topClass(active)]}
           >
-            {navLabel(item, lang, t)}
-          </a>
-
-          {item.children && (
-            <div class="absolute left-0 top-full z-40 hidden pt-2 group-hover:block group-focus-within:block">
-              <ul class="min-w-52 rounded border border-line bg-surface p-2 shadow-lg">
-                {item.children.map((child) => {
-                  const childActive = isNavActive(here, lang, child);
-                  return (
-                    <li>
-                      <a
-                        href={withLocale(lang, child.path)}
-                        aria-current={childActive ? "page" : undefined}
-                        class:list={[
-                          "block rounded px-2 py-1.5 hover:bg-surface-muted hover:text-brand",
-                          childActive ? "font-semibold text-brand" : "text-ink",
-                        ]}
-                      >
-                        {navLabel(child, lang, t)}
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          )}
+            {label}
+            <span aria-hidden="true" class="text-[0.65em] text-ink-muted">▾</span>
+          </button>
+          <div id={menuId} class="nav-sub absolute left-0 top-full z-40 hidden pt-2 group-hover:block">
+            <ul class="min-w-52 rounded border border-line bg-surface p-2 shadow-lg">
+              {item.children.map((child) => {
+                const childActive = isNavActive(here, lang, child);
+                return (
+                  <li>
+                    <a
+                      href={withLocale(lang, child.path)}
+                      aria-current={childActive ? "page" : undefined}
+                      class:list={[
+                        "block rounded px-2 py-1.5 hover:bg-surface-muted hover:text-brand",
+                        childActive ? "font-semibold text-brand" : "text-ink",
+                      ]}
+                    >
+                      {navLabel(child, lang, t)}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
         </li>
       );
     })
   }
 </ul>
+
+<style>
+  /* 버튼으로 연 상태 (aria-expanded="true") 에서도 하위 메뉴를 보인다. */
+  [data-nav-toggle][aria-expanded="true"] + .nav-sub {
+    display: block;
+  }
+</style>
+
+<script>
+  import "../scripts/nav-menu";
+</script>

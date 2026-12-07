@@ -197,8 +197,15 @@ nabl-homepage/
   - 둘 다 있으면 `collection` 이 이깁니다. 렌더링은 `navLabel()` 이 처리합니다.
   - **상위 메뉴 '구성원'** 은 `collection` 이 아니라 `key: "nav.members"` 입니다. 이름을 바꿀 때는
     `ko-common.ts`/`en-common.ts` 의 `nav.members` 두 줄만 고칩니다(URL `/members` 는 그대로).
-- 드롭다운은 **JS 없이** 동작합니다 (데스크톱: CSS `hover`/`focus-within`,
-  모바일: 중첩 `<details>`). 이 방식을 깨지 마세요.
+- **하위 메뉴가 있는 상위 항목(구성원·연구·연구성과)은 링크가 아닙니다** (2026-12-07).
+  눌러도 페이지가 바뀌지 않고 하위 메뉴만 열고 닫습니다. 이때 `path` 는 활성 표시용 접두어입니다.
+  - 데스크톱: `<button aria-expanded aria-controls>`. 마우스를 올리면 CSS `hover` 로 열리고,
+    클릭·Enter·Space 로 열고 닫는 것, 바깥 클릭·Esc·Tab 으로 나가면 닫는 것은
+    `site-nav.astro` 안의 짧은 `<script>` 가 합니다(사이트의 유일한 JS).
+  - 모바일: 중첩 `<details>` 아코디언(JS 없음). `<summary>` 는 링크가 아닙니다.
+  - 현재 페이지가 하위 항목 중 하나면 상위 항목도 강조됩니다(`isNavActive`).
+  - 상위 경로(`/members`, `/research`, `/achievements/publications`)는 각 페이지가 살아 있어
+    리다이렉트가 필요 없습니다.
 
 ### 콘텐츠 텍스트 (구성원·논문·뉴스 등 데이터에서 오는 값)
 - 반드시 `src/lib/content.ts` 의 **`localizedText(item, '필드명', lang)`** 로 가져옵니다.

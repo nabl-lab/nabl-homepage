@@ -16,7 +16,11 @@ export interface NavNode {
   key?: UiKey;
   /** Notion 콘텐츠 종류. 주면 collections.ts 의 라벨을 쓴다 (key 보다 우선). */
   collection?: NotionCollection;
-  /** 언어 접두사 없는 경로. `#앵커` 포함 가능. withLocale 이 한국어에만 /ko 를 붙인다. */
+  /**
+   * 언어 접두사 없는 경로. `#앵커` 포함 가능. withLocale 이 한국어에만 /ko 를 붙인다.
+   * **하위 메뉴가 있는 상위 항목은 링크가 아니다**(눌러도 이동하지 않고 하위 메뉴만 연다).
+   * 그때 path 는 활성 표시용 접두어로만 쓴다 (예: /achievements → /achievements/patents 도 강조).
+   */
   path: string;
   /** 활성 판정을 정확 일치로 (기본은 접두 일치). */
   exact?: boolean;
@@ -49,10 +53,10 @@ export const NAV: NavNode[] = [
     ],
   },
   {
-    // 연구성과 = 논문 · 특허 · 기타. 수상은 지도교수 페이지 하단(/members/pi#awards)에 있다.
-    // 옛 /research/publications 는 public/_redirects 가 301 로 이 경로에 보낸다.
+    // 연구성과 = 논문 · 특허 · 기타. 수상은 책임교수 페이지 하단(/members/pi#awards)에 있다.
+    // 옛 /research/publications 는 public/_redirects 가 301 로 논문 페이지에 보낸다.
     key: "nav.achievements",
-    path: "/achievements/publications",
+    path: "/achievements",
     children: [
       { collection: "publications", path: "/achievements/publications" },
       { collection: "patents", path: "/achievements/patents" },
@@ -81,6 +85,8 @@ export function navLabel(
  * 앵커(`#`) 링크는 서버에서 구분할 수 없으므로 개별 활성 표시를 하지 않는다(상위만).
  */
 export function isNavActive(pathname: string, lang: Locale, node: NavNode): boolean {
+  // 상위 항목: 하위 항목 중 하나라도 현재 페이지면 강조한다.
+  if (node.children?.some((c) => isNavActive(pathname, lang, c))) return true;
   if (node.path.includes("#")) return false;
   const here = pathname.replace(/\/$/, "");
   const target = withLocale(lang, node.path).replace(/\/$/, "");

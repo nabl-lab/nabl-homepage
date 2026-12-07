@@ -1,8 +1,9 @@
 ---
 // 모바일 주 메뉴. 메뉴 구조는 src/i18n/nav.ts 에서 읽는다.
-// 하위 메뉴가 있는 항목은 중첩 <details> 로 만들어, 탭하면 펼쳐진다 (JS 없음).
-// 상위 항목의 대표 페이지는 펼친 하위 목록의 해당 항목으로 이동한다
-// (예: 구성원 → "랩 연구원" 이 /members).
+// 하위 메뉴가 있는 항목은 중첩 <details> 아코디언이다 (JS 없음).
+// 상위 항목(<summary>)은 링크가 아니라서 눌러도 이동하지 않고 펼치기만 한다.
+// 이동은 하위 항목을 눌렀을 때만 (예: 구성원 → "랩 연구원" 이 /members).
+// 현재 페이지가 속한 상위 항목은 처음부터 펼쳐 두고 강조한다.
 import { NAV, isNavActive, navLabel } from "../i18n/nav";
 import { useTranslations, withLocale, type Locale } from "../i18n/utils";
 
