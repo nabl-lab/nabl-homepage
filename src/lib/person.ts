@@ -96,3 +96,11 @@ export function awardsOf(awards: Award[], personId: string): Award[] {
     .filter((a) => a.recipientIds.includes(personId))
     .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 }
+
+/**
+ * 화면용 이메일 표기 — `@` 를 `[at]` 으로 (예: name[at]korea.ac.kr). 스팸 수집 방지용이라
+ * `mailto:` 링크도 걸지 않는다. Notion 값은 `@` 그대로 두고 화면 출력 때만 바꾼다.
+ */
+export function displayEmail(email: string): string {
+  return email.replace(/@/g, "[at]");
+}

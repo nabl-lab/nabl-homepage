@@ -840,6 +840,8 @@ PI 페이지, 랩 연구원 목록에서 빼기, 이메일 공개 예외(`public
   `Member.publicEmail` 로 담습니다(나머지는 빈 문자열). 빌드 결과 어디에도 연구원 주소가
   남지 않아야 하므로 `email` 필드를 되살리거나 숨김(`display:none`)·data 속성으로 우회하지
   마세요. `tests/member-privacy.test.ts` 가 지킵니다.
+- **책임교수 이메일은 `name[at]korea.ac.kr` 형식으로만 보입니다**(`lib/person.ts` 의 `displayEmail`,
+  2026-12-10). 스팸 수집 방지용이라 `mailto:` 링크도 걸지 않습니다. Notion 값은 `@` 그대로입니다.
 - 연구실·전화번호는 **Notion 값만** 씁니다. 코드에 호실을 적지 마세요
   (예전에 `Room 321` 이 하드코딩돼 실제 호실과 달랐던 적이 있습니다).
 - 연구 분야 카드는 **`Publish` 가 켜진 항목만 링크**가 걸립니다. 꺼져 있으면 카드만

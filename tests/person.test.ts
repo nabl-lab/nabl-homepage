@@ -10,6 +10,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   awardsOf,
+  displayEmail,
   careerGroups,
   positionLine,
   profileLinks,
@@ -171,4 +172,10 @@ test("awardsOf: 그 사람이 수상자인 행만, 날짜 최신순", () => {
 
 test("awardsOf: 해당 행이 없으면 빈 배열 (화면에서 섹션을 숨긴다)", () => {
   assert.deepEqual(awardsOf([award({ id: "a", recipientIds: ["other"] })], "bc82dab6"), []);
+});
+
+// ── 이메일 표기 ────────────────────────────────────────────────
+
+test("이메일은 @ 대신 [at] 으로 보인다", () => {
+  assert.equal(displayEmail("pi@example.edu"), "pi[at]example.edu");
 });

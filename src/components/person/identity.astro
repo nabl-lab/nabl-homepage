@@ -7,7 +7,7 @@
 // 다른 구성원은 대부분 비어 있어서, "숨김"이 기본 동작이다.
 import PersonPhoto from "../person-photo.astro";
 import { localizedText, type Member } from "../../lib/content";
-import { positionLine, profileLinks } from "../../lib/person";
+import { displayEmail, positionLine, profileLinks } from "../../lib/person";
 import { useTranslations, optionLabel, type Locale } from "../../i18n/utils";
 
 interface Props {
@@ -32,12 +32,9 @@ const links = profileLinks(member);
 
 // 연락처는 라벨을 위, 값을 아래에 둔다 (좁은 사이드바에서 긴 이메일이 줄바꿈되지 않게).
 const contacts = [
-  // publicEmail 은 지도교수만 값이 있다 (연구원 이메일은 데이터 단계에서 빠짐).
-  member.publicEmail && {
-    label: t("common.email"),
-    value: member.publicEmail,
-    href: `mailto:${member.publicEmail}`,
-  },
+  // publicEmail 은 책임교수만 값이 있다 (연구원 이메일은 데이터 단계에서 빠짐).
+  // 스팸 수집 방지: `@` → `[at]` 으로 보이고 mailto 링크는 걸지 않는다 (2026-12-10).
+  member.publicEmail && { label: t("common.email"), value: displayEmail(member.publicEmail) },
   office && { label: t("pi.officeLabel"), value: office },
   member.officePhone && { label: t("person.phoneLabel"), value: member.officePhone },
 ].filter((c): c is { label: string; value: string; href?: string } => Boolean(c));
