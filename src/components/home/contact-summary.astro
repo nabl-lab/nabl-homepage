@@ -1,5 +1,6 @@
 ---
-// 홈 - 연락처 요약 (주소 · 이메일). 상세는 /contact 페이지.
+// 홈 - 연락처 요약: 주소(위치) + 「오시는 길」 링크(/contact#getting-here).
+// 이메일은 두지 않는다 (2026-12-10, 스팸 수집 방지 — 푸터의 webmaster 메일은 별개).
 import Section from "../section.astro";
 import { useTranslations, withLocale, type Locale } from "../../i18n/utils";
 
@@ -9,32 +10,16 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-const email = t("contact.emailValue");
 ---
 
 <Section id="contact" title={t("home.contact.title")} muted>
+  <p class="text-sm font-semibold text-ink">{t("common.address")}</p>
+  <p class="mt-1 text-sm text-ink-muted">{t("contact.addressLine1")}</p>
+  <p class="text-sm text-ink-muted">{t("contact.addressLine2")}</p>
   <a
-    slot="cta"
-    href={withLocale(lang, "/contact")}
-    aria-label={`${t("common.readMore")} — ${t("home.contact.title")}`}
-    class="shrink-0 text-sm font-medium text-brand hover:underline"
+    href={withLocale(lang, "/contact#getting-here")}
+    class="mt-4 inline-block text-sm font-medium text-brand hover:underline"
   >
-    {t("common.readMore")} →
+    {t("contact.gettingHereTitle")} →
   </a>
-  <div class="grid gap-6 sm:grid-cols-2">
-    <div>
-      <p class="text-sm font-semibold text-ink">{t("common.address")}</p>
-      <p class="mt-1 text-sm text-ink-muted">{t("contact.addressLine1")}</p>
-      <p class="text-sm text-ink-muted">{t("contact.addressLine2")}</p>
-    </div>
-    <div>
-      <p class="text-sm font-semibold text-ink">{t("common.email")}</p>
-      <a
-        class="mt-1 inline-block text-sm text-brand underline"
-        href={`mailto:${email}`}
-      >
-        {email}
-      </a>
-    </div>
-  </div>
 </Section>
