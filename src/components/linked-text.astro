@@ -1,0 +1,33 @@
+---
+// Notion 평문을 그린다 — 줄바꿈은 줄바꿈으로, 글 속 주소는 새 탭 링크로.
+// 규칙(어떤 글자를 주소로 보는지)은 lib/linkify.ts. 연구 분야 설명·연락처 문구가 같이 쓴다.
+// 글자는 Astro 가 이스케이프하므로 Notion 값에 태그가 들어 있어도 그대로 글자로 나온다.
+import { linkifyText } from "../lib/linkify";
+
+interface Props {
+  text: string;
+  class?: string;
+}
+
+const { text, class: className } = Astro.props;
+const lines = linkifyText(text);
+---
+
+<p class={className}>
+  {
+    lines.map((parts, i) => (
+      <>
+        {i > 0 && <br />}
+        {parts.map((p) =>
+          p.href ? (
+            <a href={p.href} target="_blank" rel="noopener" class="text-brand underline hover:text-brand-strong">
+              {p.text}
+            </a>
+          ) : (
+            p.text
+          ),
+        )}
+      </>
+    ))
+  }
+</p>

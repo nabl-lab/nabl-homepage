@@ -64,10 +64,22 @@ const enPages = {
   // Contact
   "contact.title": "Contact",
   "contact.lede": "How to reach us and how to find the lab.",
-  "contact.directionsTitle": "Directions",
-  "contact.directionsBody":
-    "The lab is on the 3rd floor of the Industry–University Cooperation Building at Korea University Sejong Campus (Rooms 301, 320, 321). From Jochiwon Station it is about 15 minutes by bus or taxi.",
-  "contact.mapPlaceholder": "A map will be added here later.",
+  "contact.locationTitle": "Location",
+  "contact.address": "Korea University Sejong Campus, 2511 Sejong-ro, Sejong 30019, Republic of Korea",
+  "contact.mapTitle": "Map: Industry-University Cooperation Building, Korea University Sejong Campus",
+  "contact.openNaver": "View on Naver Map",
+  "contact.openKakao": "View on Kakao Map",
+  "contact.gettingHereTitle": "Getting here",
+  "contact.fromOsong": "From Osong Station (KTX·SRT)",
+  "contact.label.train": "By train",
+  "contact.label.shuttle": "University shuttle",
+  "contact.label.bus": "City bus",
+  "contact.label.taxi": "Taxi",
+  "contact.shuttleLink": "University shuttle bus information",
+  "contact.notePrefix": "Transport information may change. Before you travel, please check ",
+  "contact.noteLink": "Korea University Sejong Campus directions",
+  "contact.noteSuffix": ".",
+  // 홈 연락처 요약(home/contact-summary)이 쓰는 주소 두 줄
   "contact.addressLine1":
     "Industry–University Cooperation Bldg., Rooms 301, 320, 321",
   "contact.addressLine2":

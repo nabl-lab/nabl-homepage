@@ -362,6 +362,12 @@ Deploys 에서 그 줄을 누르면 **기록(로그)** 이 나옵니다.
 | `about.scope.lead` | 소개 페이지 "Research Scope" 의 큰 문장 |
 | `about.areas.lead` | 소개 페이지 "Research Areas" 의 제목 문장 |
 | `about.mission` | 소개 페이지 맨 아래 네이비 띠 (Mission) |
+| `contact.location` | 연락처 페이지 「위치」 주소 아래 문장 (건물·호실) |
+| `contact.transit.train` · `.shuttle` · `.bus` · `.taxi` | 연락처 페이지 「오시는 길」 네 블록의 본문 (기차 환승·학교 셔틀버스·시내버스·택시) |
+
+연락처 문구는 **비우거나 `Publish` 를 끄면 그 블록이 통째로 사라집니다.**
+문구 안의 `www.…`, `http…`, `bis.sejong.go.kr` 같은 주소는 자동으로 링크가 됩니다.
+지도 검색어와 학교 안내 링크는 코드의 `src/config/contact.ts` 에 있습니다.
 
 소개 페이지의 **연구 범위·연구 분야 내용**은 이 DB 가 아니라 「🧪 연구 분야 (Research)」 DB 에서
 옵니다. `Category=Scope` 행이 연구 범위 카드, `Category=Theme` 행이 N·A·B·L 패널이 되고

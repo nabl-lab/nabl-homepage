@@ -1,55 +1,79 @@
 ---
-// 연락처 (/contact · /ko/contact). 주소·이메일·찾아오는 길. 지도는 자리만 표시.
+// 연락처 (/contact · /ko/contact). 2026-12-10 개편.
+//   1. 위치 — 주소(사전) + Notion `contact.location` 문구
+//   2. 지도 — 구글 지도 임베드(키 없음) + 네이버·카카오 지도 버튼 (검색어·주소는 config/contact.ts)
+//   3. 오시는 길 — "KTX·SRT 오송역에서" 아래 기차·셔틀·버스·택시 4블록 (본문 = Notion contact.transit.*)
+//   4. 맨 아래 "교통편은 바뀔 수 있음" 안내 + 학교 오시는 길 링크
+// 이메일은 이 페이지에 두지 않는다 (푸터의 webmaster 메일은 별개). Notion 문구가 빈 블록은 숨긴다.
 import BaseLayout from "../../layouts/base-layout.astro";
 import PageHeader from "../../components/page-header.astro";
 import Section from "../../components/section.astro";
-import {
-  pageLocale,
-  localePaths,
-  useTranslations,
-} from "../../i18n/utils";
+import LinkedText from "../../components/linked-text.astro";
+import { siteContent } from "../../lib/content";
+import { oneParagraph } from "../../lib/site-content";
+import { CAMPUS_LINKS, MAP_LINKS, TRANSIT_BLOCKS } from "../../config/contact";
+import { pageLocale, localePaths, useTranslations } from "../../i18n/utils";
 
 export const getStaticPaths = localePaths;
 
 const lang = pageLocale(Astro.params.lang);
 const t = useTranslations(lang);
-const email = t("contact.emailValue");
+const location = oneParagraph(siteContent, "contact.location", lang);
+const blocks = TRANSIT_BLOCKS.map((b) => ({
+  label: t(b.label),
+  body: oneParagraph(siteContent, b.key, lang),
+  link: "link" in b ? b.link : null,
+})).filter((b) => b.body);
+const button =
+  "inline-flex items-center rounded border border-line px-3 py-2 text-sm font-medium text-ink hover:border-brand hover:text-brand";
 ---
 
-<BaseLayout
-  lang={lang}
-  title={t("contact.title")}
-  description={t("contact.lede")}
->
+<BaseLayout lang={lang} title={t("contact.title")} description={t("contact.lede")}>
   <PageHeader title={t("contact.title")} lede={t("contact.lede")} />
 
-  <Section>
-    <div class="grid gap-8 sm:grid-cols-2">
-      <div>
-        <h2 class="text-sm font-semibold text-ink">{t("common.address")}</h2>
-        <p class="mt-1 text-ink-muted">{t("contact.addressLine1")}</p>
-        <p class="text-ink-muted">{t("contact.addressLine2")}</p>
-      </div>
-      <div>
-        <h2 class="text-sm font-semibold text-ink">{t("common.email")}</h2>
-        <a
-          class="mt-1 inline-block text-brand underline hover:text-brand-strong"
-          href={`mailto:${email}`}
-        >
-          {email}
-        </a>
-      </div>
+  <Section title={t("contact.locationTitle")}>
+    <p class="font-medium text-ink">{t("contact.address")}</p>
+    {location && <LinkedText text={location} class="mt-2 max-w-3xl leading-relaxed text-ink-muted" />}
+
+    <iframe
+      src={MAP_LINKS.googleEmbed}
+      title={t("contact.mapTitle")}
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      class="mt-6 h-[280px] w-full rounded-lg border border-line sm:h-[360px]"></iframe>
+    <div class="mt-4 flex flex-wrap gap-2">
+      <a href={MAP_LINKS.naver} target="_blank" rel="noopener" class={button}>{t("contact.openNaver")}</a>
+      <a href={MAP_LINKS.kakao} target="_blank" rel="noopener" class={button}>{t("contact.openKakao")}</a>
     </div>
   </Section>
 
-  <Section title={t("contact.directionsTitle")} muted>
-    <p class="max-w-3xl leading-relaxed text-ink">{t("contact.directionsBody")}</p>
+  {
+    blocks.length > 0 && (
+      <Section title={t("contact.gettingHereTitle")} muted>
+        <h3 class="text-lg font-semibold text-ink">{t("contact.fromOsong")}</h3>
+        <div class="mt-6 grid gap-8 md:grid-cols-2">
+          {blocks.map((b) => (
+            <div>
+              <h4 class="text-sm font-semibold text-ink">{b.label}</h4>
+              <LinkedText text={b.body!} class="mt-2 leading-relaxed text-ink-muted" />
+              {b.link && (
+                <a href={b.link} target="_blank" rel="noopener" class="mt-2 inline-block text-sm font-medium text-brand hover:underline">
+                  {t("contact.shuttleLink")} →
+                </a>
+              )}
+            </div>
+          ))}
+        </div>
+      </Section>
+    )
+  }
 
-    {/* TODO: 지도(Google Maps 임베드 또는 정적 이미지)는 나중에 이 자리에 추가한다. */}
-    <div
-      class="mt-6 flex h-48 items-center justify-center rounded-lg border border-dashed border-line text-sm text-ink-muted"
-    >
-      {t("contact.mapPlaceholder")}
-    </div>
-  </Section>
+  <div class="mx-auto max-w-6xl px-4 pb-12">
+    <p class="text-xs leading-relaxed text-ink-subtle">
+      {t("contact.notePrefix")}
+      <a href={CAMPUS_LINKS.directions} target="_blank" rel="noopener" class="underline hover:text-brand">
+        {t("contact.noteLink")}
+      </a>{t("contact.noteSuffix")}
+    </p>
+  </div>
 </BaseLayout>
