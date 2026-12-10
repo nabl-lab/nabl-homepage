@@ -1,6 +1,7 @@
 ---
 // About — Research Scope. 왼쪽: 큰 문장(about.scope.lead) / 오른쪽: Research DB 의 Scope 행 카드.
 // 둘 다 비면 섹션을 렌더하지 않는다 (about.astro 가 판단).
+import LinkedText from "../linked-text.astro";
 import type { ScopeBlock } from "../../lib/about-areas";
 import { useTranslations, type Locale } from "../../i18n/utils";
 
@@ -36,7 +37,7 @@ const t = useTranslations(lang);
         blocks.map((b) => (
           <div class="grid gap-2.5">
             {b.title && <h3 class="text-xl font-bold text-logo-navy">{b.title}</h3>}
-            <p class="leading-relaxed text-ink-muted">{b.description}</p>
+            <LinkedText text={b.description} class="leading-relaxed text-ink-muted" />
           </div>
         ))
       }

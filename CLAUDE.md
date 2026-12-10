@@ -419,6 +419,12 @@ Notion Research DB 한 곳에 `Scope`(연구 범위)와 `Theme`(세부 주제)�
 헤더 메뉴의 "연구 범위"·"연구 분야" 는 `/about#scope`·`/about#areas` 로 갑니다(`nav.ts`).
 분야 상세(`/research/<slug>`)는 그대로이고, About 패널 제목이 그쪽으로 링크합니다.
 
+**`Description` 의 줄바꿈과 주소** — `
+` 은 화면에서 줄바꿈, `www.…`·`http(s)://…`·`.kr/.com/.org/.net`
+으로 끝나는 맨 도메인은 새 탭 링크(`rel="noopener"`)가 됩니다(2026-12-10). 규칙은 `src/lib/linkify.ts`,
+그리는 것은 `components/linked-text.astro` 하나이고 About 패널·Scope 카드·홈 카드·분야 상세가 같이 씁니다.
+홈 카드는 줄 수 제한 없이 전문을 보여 줍니다.
+
 About 의 화면 규칙(패널 앵커·반대 언어 부제·Code → 색)은 `src/lib/about-areas.ts`
 한 곳에 있고 `tests/about-areas.test.ts` 가 지킵니다.
 

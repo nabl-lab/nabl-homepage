@@ -3,7 +3,9 @@
 // About 과 같은 Order 오름차순(N 10 → A 20 → B 30 → L 40)으로 보여 준다 (lib/research.ts).
 // Scope 행은 홈에 나오지 않는다 — About 의 연구 범위에만 나온다.
 // 예전에는 정렬 없이 Notion 응답 순서 그대로 써서 B·A·N·L 처럼 섞여 나왔다.
+// 설명(Notion Description)의 줄바꿈·주소는 LinkedText 가 줄바꿈·새 탭 링크로 그린다 (lib/linkify.ts).
 import Section from "../section.astro";
+import LinkedText from "../linked-text.astro";
 import { researchAreas, localizedText } from "../../lib/content";
 import { themeAreas } from "../../lib/research";
 import { useTranslations, withLocale, type Locale } from "../../i18n/utils";
@@ -40,7 +42,7 @@ const areas = themeAreas(researchAreas)
           <article class="rounded-lg border border-line bg-surface p-5">
             <h3 class="text-base font-semibold text-ink">{a.title}</h3>
             {a.summary && (
-              <p class="mt-2 text-sm leading-relaxed text-ink">{a.summary}</p>
+              <LinkedText text={a.summary} class="mt-2 text-sm leading-relaxed text-ink" />
             )}
           </article>
         ))

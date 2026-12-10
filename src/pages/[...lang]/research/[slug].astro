@@ -10,6 +10,7 @@
 import BaseLayout from "../../../layouts/base-layout.astro";
 import PageHeader from "../../../components/page-header.astro";
 import Section from "../../../components/section.astro";
+import LinkedText from "../../../components/linked-text.astro";
 import { researchAreas, localizedText, type ResearchArea } from "../../../lib/content";
 import { themeDetailPages } from "../../../lib/research";
 import {
@@ -69,7 +70,7 @@ const projects = area.projects
         />
       )
     }
-    {body && <p class="max-w-prose leading-relaxed text-ink">{body}</p>}
+    {body && <LinkedText text={body} class="max-w-prose leading-relaxed text-ink" />}
 
     {
       area.keywords.length > 0 && (

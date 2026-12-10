@@ -4,6 +4,8 @@
 // 760px 이하에서는 글자 띠가 위로 올라가 한 열이 된다.
 // 그림(Research DB Image)은 장식이라 alt 를 비운다. 분야명·키워드는 반드시 텍스트로 나온다.
 // 그림은 배너라 object-cover (CLAUDE.md 16번: 사람 사진만 contain).
+// 설명(Notion Description)의 줄바꿈·주소는 LinkedText 가 줄바꿈·새 탭 링크로 그린다 (lib/linkify.ts).
+import LinkedText from "../linked-text.astro";
 import type { AreaPanel } from "../../lib/about-areas";
 import { withLocale, type Locale } from "../../i18n/utils";
 
@@ -43,7 +45,7 @@ const { panel: p, lang } = Astro.props;
       }
     </h3>
     {p.subtitle && <p class="text-sm text-ink-muted">{p.subtitle}</p>}
-    {p.description && <p class="mt-1.5 max-w-[70ch] leading-relaxed text-ink">{p.description}</p>}
+    {p.description && <LinkedText text={p.description} class="mt-1.5 max-w-[70ch] leading-relaxed text-ink" />}
     {
       p.keywords.length > 0 && (
         <ul class="mt-2 flex flex-wrap gap-1.5">
