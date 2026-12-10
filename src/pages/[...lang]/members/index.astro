@@ -1,15 +1,15 @@
 ---
 // 랩 연구원 (/members · /ko/members).
-// 유형별 섹션: 연구교수 → 박사후연구원 → 박사과정 → 석사과정 → 학부연구생 → 연구원.
+// 유형별 섹션: 연구교수 → (박사후연구원) → 박사과정 → 석사과정 → 연구원 → 학부연구생.
+// 박사후연구원을 뺀 5개는 0명이어도 제목을 보이고 내용 자리는 비워 둔다(빈 상태 문구 없음).
 // 책임교수는 /members/pi, 졸업생은 /members/alumni 에만 나온다 (이 페이지에는 없다).
-// 누가 어느 섹션에 들어가는지, 0명인 섹션을 숨기는 규칙은 lib/lab-members.ts.
+// 누가 어느 섹션에 들어가는지, 어느 섹션을 0명일 때 숨기는지는 lib/lab-members.ts.
 //
 // 졸업생이 섞이지 않게 반드시 currentMemberList(구성원 상태 기준)에서 출발한다.
 import BaseLayout from "../../../layouts/base-layout.astro";
 import PageHeader from "../../../components/page-header.astro";
 import Section from "../../../components/section.astro";
 import MemberCard from "../../../components/member-card.astro";
-import EmptyState from "../../../components/empty-state.astro";
 import { currentMemberList } from "../../../lib/content";
 import { labMemberSections } from "../../../lib/lab-members";
 import { pageLocale, localePaths, useTranslations } from "../../../i18n/utils";
@@ -25,16 +25,9 @@ const sections = labMemberSections(currentMemberList);
   <PageHeader title={t("members.labTitle")} lede={t("members.lede")} />
 
   {
-    sections.length === 0 && (
-      <Section>
-        <EmptyState lang={lang} />
-      </Section>
-    )
-  }
-  {
     sections.map((g) => (
       <Section title={t(g.section.key)}>
-        <div class="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
+        <div class="grid min-h-24 grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
           {g.items.map((m) => (
             <MemberCard member={m} lang={lang} />
           ))}
