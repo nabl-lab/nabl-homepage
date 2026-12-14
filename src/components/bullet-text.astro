@@ -1,0 +1,48 @@
+---
+// Notion 평문을 개조식으로 그린다 — 한 줄 = 한 항목(<li>). 규칙은 lib/bullets.ts.
+//   labels  : "라벨: 내용" 의 라벨을 굵게 (오시는 길 교통편)
+//   always  : 한 줄뿐이어도 목록으로. 끄면 한 줄은 문단(<p>)으로 그린다 — 줄바꿈 없는 기존
+//             문단(수정 전 데이터)이 갑자기 글머리표 하나짜리 목록으로 보이지 않게.
+//   limit   : 앞에서 몇 줄만 (카드). 잘렸으면 마지막에 "…" 를 붙인다.
+// 줄 안의 주소는 새 탭 링크 (lib/linkify.ts). 글자는 Astro 가 이스케이프한다.
+import { bulletLines, splitLabel } from "../lib/bullets";
+import { linkifyLine } from "../lib/linkify";
+
+interface Props {
+  text: string;
+  labels?: boolean;
+  always?: boolean;
+  limit?: number;
+  class?: string;
+}
+
+const { text, labels = false, always = false, limit, class: className } = Astro.props;
+const all = bulletLines(text);
+const shown = limit ? all.slice(0, limit) : all;
+const cut = shown.length < all.length;
+const items = shown.map((line, i) => {
+  const { label, rest } = labels ? splitLabel(line) : { label: "", rest: line };
+  return { label, parts: linkifyLine(cut && i === shown.length - 1 ? `${rest} …` : rest) };
+});
+const asList = always || items.length > 1;
+const link = "text-brand underline hover:text-brand-strong";
+---
+
+{
+  items.length > 0 &&
+    (asList ? (
+      <ul class:list={["list-disc space-y-1 pl-5", className]}>
+        {items.map((it) => (
+          <li>
+            {it.label && <strong class="font-semibold text-ink">{it.label}</strong>}
+            {it.parts.map((p) => (p.href ? <a href={p.href} target="_blank" rel="noopener" class={link}>{p.text}</a> : p.text))}
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class={className}>
+        {items[0].label && <strong class="font-semibold text-ink">{items[0].label}</strong>}
+        {items[0].parts.map((p) => (p.href ? <a href={p.href} target="_blank" rel="noopener" class={link}>{p.text}</a> : p.text))}
+      </p>
+    ))
+}

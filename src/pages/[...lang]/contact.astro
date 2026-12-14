@@ -1,14 +1,15 @@
 ---
-// 연락처 (/contact · /ko/contact). 2026-12-10 개편.
+// 오시는 길 (/contact · /ko/contact). 메뉴: 연구실 소개 › 오시는 길. 2026-12-10 개편, 12-14 개조식.
 //   1. 위치 — 주소(사전) + Notion `contact.location` 문구
 //   2. 지도 — 구글 지도 임베드(키 없음) + 네이버·카카오 지도 버튼 (검색어·주소는 config/contact.ts)
 //   3. 오시는 길 — "KTX·SRT 오송역에서" 아래 기차·셔틀·버스·택시 4블록 (본문 = Notion contact.transit.*)
 //   4. 맨 아래 "교통편은 바뀔 수 있음" 안내 + 학교 오시는 길 링크
+// Notion 문구는 한 줄 = 한 항목(<ul><li>), "라벨: 내용" 의 라벨은 굵게 (components/bullet-text.astro).
 // 이메일은 이 페이지에 두지 않는다 (푸터의 webmaster 메일은 별개). Notion 문구가 빈 블록은 숨긴다.
 import BaseLayout from "../../layouts/base-layout.astro";
 import PageHeader from "../../components/page-header.astro";
 import Section from "../../components/section.astro";
-import LinkedText from "../../components/linked-text.astro";
+import BulletText from "../../components/bullet-text.astro";
 import { siteContent } from "../../lib/content";
 import { oneParagraph } from "../../lib/site-content";
 import { CAMPUS_LINKS, MAP_LINKS, TRANSIT_BLOCKS } from "../../config/contact";
@@ -33,7 +34,7 @@ const button =
 
   <Section title={t("contact.locationTitle")}>
     <p class="font-medium text-ink">{t("contact.address")}</p>
-    {location && <LinkedText text={location} class="mt-2 max-w-3xl leading-relaxed text-ink-muted" />}
+    {location && <BulletText text={location} labels always class="mt-2 max-w-3xl leading-relaxed text-ink-muted" />}
 
     <iframe
       src={MAP_LINKS.googleEmbed}
@@ -55,7 +56,7 @@ const button =
           {blocks.map((b) => (
             <div>
               <h4 class="text-sm font-semibold text-ink">{b.label}</h4>
-              <LinkedText text={b.body!} class="mt-2 leading-relaxed text-ink-muted" />
+              <BulletText text={b.body!} labels always class="mt-2 leading-relaxed text-ink-muted" />
               {b.link && (
                 <a href={b.link} target="_blank" rel="noopener" class="mt-2 inline-block text-sm font-medium text-brand hover:underline">
                   {t("contact.shuttleLink")} →

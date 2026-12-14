@@ -713,6 +713,8 @@ Notion 에 새 분류나 새 연도가 들어오면 버튼이 자동으로 늘�
 | `contact.location` | `/contact` 「위치」 주소 아래 문장 | 없음 — 비면 그 문장만 사라짐 |
 | `contact.transit.train` · `.shuttle` · `.bus` · `.taxi` | `/contact` 「오시는 길」 4블록 본문 | 없음 — 비면 **블록째** 사라짐 (전부 비면 섹션째) |
 
+`contact.*` 문구는 **한 줄 = 한 항목**(`<ul><li>`)으로 그리고, "콜론 + 공백" 앞을 굵은 라벨로 씁니다
+(`lib/bullets.ts` + `components/bullet-text.astro`, `tests/bullets.test.ts`).
 연락처의 지도 검색어·학교 안내 링크·블록 순서는 `src/config/contact.ts` 한 곳입니다.
 지도는 API 키 없는 구글 임베드 + 네이버·카카오 검색 링크입니다. **연락처 페이지에는 이메일을
 두지 않습니다**(2026-12-10, 푸터의 webmaster 메일은 별개).
