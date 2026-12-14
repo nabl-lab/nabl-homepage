@@ -23,6 +23,7 @@ const enCommon = {
   "nav.resources": "Resources",
   "nav.about.lab": "About the Lab",
   "nav.directions": "Directions",
+  "nav.about.related": "Related Organizations",
 
   // 접근성
   "a11y.skipToContent": "Skip to main content",

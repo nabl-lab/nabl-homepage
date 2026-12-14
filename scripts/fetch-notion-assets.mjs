@@ -21,14 +21,14 @@ const BASE = "https://api.notion.com/v1";
 const OUT_DIR = "public/notion";
 const TOKEN = process.env.NOTION_TOKEN?.trim();
 
-// 속성명은 src/lib/notion/schema-*.ts 와 일치해야 한다.
-// resources 는 Thumbnail 만 받고 File 은 제외한다.
+// 속성명은 src/lib/notion/schema-*.ts 와 일치해야 한다. relatedOrgs 의 Logo 는 선택(없으면 생략).
 // publish: 공개 체크박스. 구성원만 「홈페이지 공개」이고 나머지는 Publish 다.
 const TARGETS = [
   { name: "members", env: "NOTION_MEMBERS_DATA_SOURCE_ID", prop: "프로필 사진", publish: "홈페이지 공개" },
   { name: "research", env: "NOTION_RESEARCH_DATA_SOURCE_ID", prop: "Image", publish: "Publish" },
   { name: "news", env: "NOTION_NEWS_DATA_SOURCE_ID", prop: "Cover", publish: "Publish" },
   { name: "resources", env: "NOTION_RESOURCES_DATA_SOURCE_ID", prop: "Thumbnail", publish: "Publish" },
+  { name: "relatedOrgs", env: "NOTION_RELATED_ORGS_DATA_SOURCE_ID", prop: "Logo", publish: "Publish" },
 ];
 
 if (!TOKEN) {

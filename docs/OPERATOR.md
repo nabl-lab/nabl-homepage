@@ -60,6 +60,7 @@ Notion 데이터베이스에서 가져옵니다. 홈페이지 파일을 열어 �
 | 📄 논문 | 연구성과 › 논문 페이지 (`/achievements/publications`) |
 | 🧾 특허 | 연구성과 › 특허 페이지 |
 | 🏆 수상 | 책임교수 페이지 맨 아래 「수상」 — **`Recipient` 에 책임교수가 들어 있고 Publish 가 켜진 행만** 나옵니다. 한 건도 없으면 그 섹션이 사라집니다 |
+| 관련 기관 (Related Organizations) | 연구실 소개 › 관련 기관 페이지 (`/about/related`) — 카드형. `Order` 순, `Publish` 켠 것만 |
 | 기타 성과 (Other Achievements) | 연구성과 › 기타 페이지 (`/achievements/etc`) — 기술이전·초청강연·저서·언론보도·기타 섹션 |
 | 📰 소식 | 소식 목록, 소식 상세 페이지 |
 | 📂 공개 자료 | (페이지 준비 중) |
@@ -92,8 +93,10 @@ Netlify 에 Notion 접속 정보가 들어 있어야 합니다. 이미 설정돼
 
 Netlify → 사이트 선택 → **Site configuration** → **Environment variables**
 
-여기에 `NOTION_TOKEN` 과 `NOTION_..._DATA_SOURCE_ID` 열한 개가 있어야 합니다
-(`.env.example` 의 목록과 같습니다. 2026-12-07 에 `NOTION_OTHER_ACHIEVEMENTS_DATA_SOURCE_ID` 추가).
+여기에 `NOTION_TOKEN` 과 `NOTION_..._DATA_SOURCE_ID` 열두 개가 있어야 합니다
+(`.env.example` 의 목록과 같습니다. 2026-12-07 `NOTION_OTHER_ACHIEVEMENTS_DATA_SOURCE_ID`,
+2026-12-14 `NOTION_RELATED_ORGS_DATA_SOURCE_ID` 추가). 이 두 개는 빠져 있거나 잘못돼도 빌드는
+성공하고 해당 페이지만 "준비 중입니다" 로 나옵니다.
 **이 값들은 비밀입니다.** 메신저·이메일·문서에 붙여 넣지 마세요.
 필요한 키 이름 목록은 저장소의 `.env.example` 에 설명과 함께 있습니다 (값은 비어 있습니다).
 

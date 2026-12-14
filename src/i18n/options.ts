@@ -35,6 +35,16 @@ const SETS = {
   otherTechType: {
     en: { 특허: "Patent", 노하우: "Know-how" },
   },
+  /** 관련 기관 `Category` (한국어 → 영어). /about/related 의 구분 소제목. */
+  relatedCategory: {
+    en: {
+      연구센터: "Research Centers",
+      "대학·학과": "Universities & Departments",
+      기업: "Companies",
+      학회: "Academic Societies",
+      기타: "Others",
+    },
+  },
   /** members `구성원 상태` (가운뎃점 U+00B7) */
   memberStatus: {
     en: {

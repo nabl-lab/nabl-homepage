@@ -238,6 +238,18 @@ nabl-homepage/
   - 섹션 안: `홈페이지 순서` 오름차순 → 비면 뒤, 같으면 한국어 이름순.
   - 직책이 비었거나 목록에 없는 값 → "연구원" 섹션 + 빌드 경고(`checkLabPositions`).
 
+### 관련 기관 (`/about/related`)
+- Notion 「관련 기관 (Related Organizations)」 DB, 환경변수 `NOTION_RELATED_ORGS_DATA_SOURCE_ID`.
+  속성명 `notion/schema-related.ts`, 매퍼 `notion/map-related.ts`, 묶음 규칙 `lib/related-orgs.ts`
+  (`tests/related-orgs.test.ts`). 로고(`Logo`)는 prebuild 가 내려받고, 없으면 생략합니다.
+- 구분(`Category`) 순서: 연구센터 → 대학·학과 → 기업 → 학회 → 기타. 구분이 하나뿐이면 소제목을 숨깁니다.
+  구분 안은 `Order` 오름차순. 0건이면 "준비 중".
+
+### 선택 DB 는 조회에 실패해도 빌드를 멈추지 않는다
+기타 성과·관련 기관은 `notion/query-optional.ts` 가 불러옵니다. 핵심 DB 와 달리 **조회 오류를
+경고로 바꾸고 빈 목록**으로 빌드합니다(환경변수가 없으면 처음부터 빈 목록). 새 DB 가 "없어도
+사이트가 성립하는" 종류라면 여기에 붙이세요.
+
 ### 기타 성과 (`/achievements/etc`)
 - Notion 「기타 성과 (Other Achievements)」 DB, 환경변수 `NOTION_OTHER_ACHIEVEMENTS_DATA_SOURCE_ID`.
   속성명은 `notion/schema-other.ts`, 매퍼는 `notion/map-other.ts`, 섹션 규칙은 `lib/other-achievements.ts`

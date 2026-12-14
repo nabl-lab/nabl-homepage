@@ -44,6 +44,8 @@ import { withResolvedYear } from "./publications";
 import { alumniGroups, currentMembers, unknownStatuses } from "./members";
 import { checkLabPositions } from "./lab-members";
 import { checkOtherCategories } from "./other-achievements";
+import { checkRelatedCategories } from "./related-orgs";
+import type { RelatedOrg } from "./related-types";
 import { withUniqueSlug } from "./notion/validate";
 import { checkSiteContentKeys } from "./notion/validate-content";
 // 필수 필드가 빈 항목은 여기서 걸러 낸다. 항목 하나 때문에 빌드 전체가 죽지 않게
@@ -123,6 +125,9 @@ export const resources = completeResources(
 // 기타 성과 — Notion 「기타 성과」 DB. 미설정이면 src/data/achievements-etc.ts(빈 배열) → "준비 중".
 export const achievementsEtc = completeEtc(pick("otherAchievements", notion?.otherAchievements, etcData));
 checkOtherCategories(achievementsEtc);
+// 관련 기관 — Notion 「관련 기관」 DB. 미설정·조회 실패면 빈 목록 → "준비 중" (JSON 폴백 없음).
+export const relatedOrgs = pick("relatedOrgs", notion?.relatedOrgs, [] as RelatedOrg[]);
+checkRelatedCategories(relatedOrgs);
 export const researchAreas = completeResearch(
   pick("research", notion?.researchAreas, researchData.areas as ResearchArea[]),
 );

@@ -39,6 +39,7 @@ export const NAV: NavNode[] = [
       // exact: /about/related 에서 '연구실 소개' 하위 항목까지 강조되지 않게.
       { key: "nav.about.lab", path: "/about", exact: true },
       { key: "nav.directions", path: "/contact" },
+      { key: "nav.about.related", path: "/about/related" },
     ],
   },
   {

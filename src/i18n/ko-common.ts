@@ -21,6 +21,7 @@ const koCommon = {
   "nav.resources": "자료실",
   "nav.about.lab": "연구실 소개",
   "nav.directions": "오시는 길",
+  "nav.about.related": "관련 기관",
 
   // 접근성
   "a11y.skipToContent": "본문으로 건너뛰기",

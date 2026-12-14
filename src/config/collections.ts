@@ -65,6 +65,13 @@ export const COLLECTIONS: Record<NotionCollection, CollectionLabel> = {
   },
   awards: { key: "awards", emoji: "🏆", label_ko: "수상", label_en: "Awards" },
   // Notion DB 「기타 성과 (Other Achievements)」. 메뉴 문구는 nav.achievements.etc(기타 / Etc.).
+  // Notion DB 「관련 기관 (Related Organizations)」. 메뉴 문구는 nav.about.related.
+  relatedOrgs: {
+    key: "relatedOrgs",
+    emoji: "🔗",
+    label_ko: "관련 기관",
+    label_en: "Related Organizations",
+  },
   otherAchievements: {
     key: "otherAchievements",
     emoji: "🏅",

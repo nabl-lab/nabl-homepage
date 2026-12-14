@@ -28,4 +28,5 @@ export type {
 } from "./work-types";
 export type { NewsItem, Resource } from "./news-types";
 export type { SiteContentEntry } from "./site-content-types";
+export type { RelatedOrg } from "./related-types";
 export type { PiEntry } from "./pi-types";

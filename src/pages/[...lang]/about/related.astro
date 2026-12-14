@@ -1,0 +1,65 @@
+---
+// 관련 기관 (/about/related · /ko/about/related). 메뉴: 연구실 소개 › 관련 기관.
+// 데이터는 Notion 「관련 기관」 DB (lib/notion/query-optional.ts — 조회 실패해도 빌드는 통과).
+// 카드: (로고) → 기관명 → 소개 → 「홈페이지 바로가기 ↗」. 구분(Category)별 소제목, 구분이 하나면 숨김.
+// 묶음·정렬 규칙은 lib/related-orgs.ts. 카드는 최대 폭을 둬서 1건이어도 화면 전체로 늘어나지 않는다.
+import BaseLayout from "../../../layouts/base-layout.astro";
+import PageHeader from "../../../components/page-header.astro";
+import Section from "../../../components/section.astro";
+import EmptyState from "../../../components/empty-state.astro";
+import { relatedOrgs, localizedText } from "../../../lib/content";
+import { relatedGroups } from "../../../lib/related-orgs";
+import { pageLocale, localePaths, useTranslations, optionLabel } from "../../../i18n/utils";
+
+export const getStaticPaths = localePaths;
+
+const lang = pageLocale(Astro.params.lang);
+const t = useTranslations(lang);
+const groups = relatedGroups(relatedOrgs).map((g) => ({
+  title: optionLabel("relatedCategory", g.category, lang),
+  cards: g.items.map((o) => ({
+    id: o.id,
+    name: localizedText(o, "name", lang),
+    description: localizedText(o, "description", lang),
+    website: o.website,
+    logo: o.logo,
+  })),
+}));
+const showHeadings = groups.length > 1;
+---
+
+<BaseLayout lang={lang} title={t("nav.about.related")} description={t("related.lede")}>
+  <PageHeader title={t("nav.about.related")} lede={t("related.lede")} />
+
+  <Section>
+    {groups.length === 0 && <EmptyState lang={lang} message={t("etc.empty")} />}
+    <div class="flex flex-col gap-12">
+      {
+        groups.map((g) => (
+          <div>
+            {showHeadings && <h2 class="mb-5 text-xl font-bold text-ink">{g.title}</h2>}
+            <ul class="grid gap-6 md:grid-cols-2">
+              {g.cards.map((c) => (
+                <li class="flex max-w-xl flex-col rounded-lg border border-line bg-surface p-6">
+                  {c.logo && <img src={c.logo} alt="" class="mb-4 h-12 w-auto self-start object-contain" loading="lazy" />}
+                  <h3 class="text-lg font-semibold leading-snug text-ink">{c.name}</h3>
+                  {c.description && <p class="mt-2 leading-relaxed text-ink-muted">{c.description}</p>}
+                  {c.website && (
+                    <a
+                      href={c.website}
+                      target="_blank"
+                      rel="noopener"
+                      class="mt-5 inline-flex items-center gap-1 self-start rounded border border-brand px-3 py-2 text-sm font-medium text-brand hover:bg-brand-tint"
+                    >
+                      {t("related.visit")} <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </Section>
+</BaseLayout>

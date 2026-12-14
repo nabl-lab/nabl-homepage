@@ -62,6 +62,8 @@ const enPages = {
   "pi.activities": "Professional activities",
 
   // Contact
+  "related.lede": "Research centers and organizations NABL runs or works with.",
+  "related.visit": "Visit website",
   "contact.title": "Directions",
   "contact.lede": "Where the lab is and how to get here.",
   "contact.locationTitle": "Location",

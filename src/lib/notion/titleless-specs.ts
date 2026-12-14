@@ -10,6 +10,7 @@ import { P_RESEARCH, P_PROJECTS, P_PUBLICATIONS, P_PATENTS, P_AWARDS } from "./s
 import { P_NEWS, P_RESOURCES } from "./schema-news.ts";
 import { P_SITE_CONTENT } from "./schema-content.ts";
 import { P_OTHER } from "./schema-other.ts";
+import { P_RELATED } from "./schema-related.ts";
 
 /**
  * 컬렉션별 설정.
@@ -95,6 +96,12 @@ export const SPECS = {
     titleProps: [P_OTHER.title, P_OTHER.titleKo],
     fieldLabel: `${P_OTHER.title} / ${P_OTHER.titleKo}`,
     date: P_OTHER.date,
+  },
+  relatedOrgs: {
+    label: "Related Organizations",
+    publish: P_RELATED.publish,
+    titleProps: [P_RELATED.name, P_RELATED.nameKo],
+    fieldLabel: `${P_RELATED.name} / ${P_RELATED.nameKo}`,
   },
 } as const satisfies Record<string, TitlelessSpec>;
 

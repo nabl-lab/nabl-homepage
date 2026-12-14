@@ -59,6 +59,8 @@ const koPages = {
   "pi.activities": "대외 활동",
 
   // Contact
+  "related.lede": "NABL 이 함께하거나 운영하는 연구센터·기관입니다.",
+  "related.visit": "홈페이지 바로가기",
   "contact.title": "오시는 길",
   "contact.lede": "연구실 위치와 찾아오는 길입니다.",
   "contact.locationTitle": "위치",
