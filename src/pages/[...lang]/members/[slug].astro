@@ -1,7 +1,7 @@
 ---
 // 구성원 상세 (/members/<slug> · /ko/members/<slug>).
 //
-// 왼쪽 사이드바: 신원. 오른쪽 본문: 연구 관심사 → 연구 분야 → 학위 이력.
+// 왼쪽 사이드바: 신원(이름·직책). 오른쪽 본문: 연구 주제 → 연구 분야 → 주요 연구·담당 업무 → 학위 이력.
 // 비어 있는 블록은 통째로 숨긴다.
 // 두 칸 틀과 앞 세 블록은 PI 페이지와 **같은 컴포넌트**를 쓴다 (components/person/).
 // 학력·경력·대외활동은 piProfile DB 가 교수님 것뿐이라 여기엔 없다.
@@ -10,11 +10,10 @@ import PageHeader from "../../../components/page-header.astro";
 import ProfileLayout from "../../../components/person/profile-layout.astro";
 import SectionBlock from "../../../components/person/section-block.astro";
 import Identity from "../../../components/person/identity.astro";
-import ResearchInterests from "../../../components/person/research-interests.astro";
-import ResearchAreas from "../../../components/person/research-areas.astro";
+import ResearchBlocks from "../../../components/person/research-blocks.astro";
 import { currentMemberList, localizedText, type Member } from "../../../lib/content";
 import { withUniqueSlug } from "../../../lib/notion/validate";
-import { collectionLabel } from "../../../config/collections";
+import { bulletLines } from "../../../lib/bullets";
 import {
   langParam,
   pageLocale,
@@ -45,7 +44,9 @@ const topic = localizedText(member, "researchTopic", lang);
 const description = localizedText(member, "researchDescription", lang);
 
 // <meta description>: 설명 → 주제 → 사이트 기본 설명 순으로 고른다.
-const metaDescription = description ?? topic ?? undefined;
+// 개조식 줄·HTML 태그가 섞여도 한 줄 평문이 되게 정리한다 (lib/bullets.ts).
+const metaText = description ?? topic;
+const metaDescription = metaText ? bulletLines(metaText).join(" ") || undefined : undefined;
 ---
 
 <BaseLayout lang={lang} title={name} description={metaDescription}>
@@ -58,21 +59,8 @@ const metaDescription = description ?? topic ?? undefined;
     <ProfileLayout>
       <Identity slot="sidebar" member={member} lang={lang} />
 
-      {
-        (topic || description) && (
-          <SectionBlock title={t("pi.researchInterests")}>
-            <ResearchInterests member={member} lang={lang} />
-          </SectionBlock>
-        )
-      }
-
-      {
-        member.researchAreas.length > 0 && (
-          <SectionBlock title={collectionLabel("research", lang)}>
-            <ResearchAreas areas={member.researchAreas} lang={lang} />
-          </SectionBlock>
-        )
-      }
+      {/* 연구 주제 → 연구 분야 → 주요 연구·담당 업무 (책임교수 페이지와 같은 컴포넌트) */}
+      <ResearchBlocks member={member} lang={lang} />
 
       {
         member.degreeHistory.length > 0 && (

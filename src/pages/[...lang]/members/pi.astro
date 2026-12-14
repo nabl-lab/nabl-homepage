@@ -15,8 +15,7 @@ import PageHeader from "../../../components/page-header.astro";
 import ProfileLayout from "../../../components/person/profile-layout.astro";
 import SectionBlock from "../../../components/person/section-block.astro";
 import Identity from "../../../components/person/identity.astro";
-import ResearchInterests from "../../../components/person/research-interests.astro";
-import ResearchAreas from "../../../components/person/research-areas.astro";
+import ResearchBlocks from "../../../components/person/research-blocks.astro";
 import Timeline from "../../../components/person/timeline.astro";
 import AwardList from "../../../components/person/award-list.astro";
 import EmptyState from "../../../components/empty-state.astro";
@@ -25,7 +24,6 @@ import {
   piCareer,
   piActivities,
   awards,
-  localizedText,
 } from "../../../lib/content";
 import { awardsOf } from "../../../lib/person";
 import { pi } from "../../../lib/pi";
@@ -41,14 +39,6 @@ export const getStaticPaths = localePaths;
 const lang = pageLocale(Astro.params.lang);
 const t = useTranslations(lang);
 
-// 연구 관심사 블록은 주제·설명이 둘 다 비면 렌더하지 않는다.
-const hasInterests = pi
-  ? Boolean(
-      localizedText(pi, "researchTopic", lang) ??
-        localizedText(pi, "researchDescription", lang),
-    )
-  : false;
-
 const piAwards = pi ? awardsOf(awards, pi.id) : [];
 ---
 
@@ -61,21 +51,8 @@ const piAwards = pi ? awardsOf(awards, pi.id) : [];
     <ProfileLayout>
       {pi && <Identity slot="sidebar" member={pi} lang={lang} />}
 
-      {
-        pi && hasInterests && (
-          <SectionBlock title={t("pi.researchInterests")}>
-            <ResearchInterests member={pi} lang={lang} />
-          </SectionBlock>
-        )
-      }
-
-      {
-        pi && pi.researchAreas.length > 0 && (
-          <SectionBlock title={collectionLabel("research", lang)} id="areas">
-            <ResearchAreas areas={pi.researchAreas} lang={lang} />
-          </SectionBlock>
-        )
-      }
+      {/* 연구 주제 → 연구 분야(#areas) → 주요 연구·담당 업무 (구성원 상세와 같은 컴포넌트) */}
+      {pi && <ResearchBlocks member={pi} lang={lang} />}
 
       {
         piEducation.length > 0 && (

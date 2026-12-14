@@ -4,6 +4,7 @@
 //   always  : 한 줄뿐이어도 목록으로. 끄면 한 줄은 문단(<p>)으로 그린다 — 줄바꿈 없는 기존
 //             문단(수정 전 데이터)이 갑자기 글머리표 하나짜리 목록으로 보이지 않게.
 //   limit   : 앞에서 몇 줄만 (카드). 잘렸으면 마지막에 "…" 를 붙인다.
+//   paragraphClass : 한 줄(문단)로 그릴 때만 덧붙일 클래스 (카드의 line-clamp 등)
 // 줄 안의 주소는 새 탭 링크 (lib/linkify.ts). 글자는 Astro 가 이스케이프한다.
 import { bulletLines, splitLabel } from "../lib/bullets";
 import { linkifyLine } from "../lib/linkify";
@@ -14,9 +15,10 @@ interface Props {
   always?: boolean;
   limit?: number;
   class?: string;
+  paragraphClass?: string;
 }
 
-const { text, labels = false, always = false, limit, class: className } = Astro.props;
+const { text, labels = false, always = false, limit, class: className, paragraphClass } = Astro.props;
 const all = bulletLines(text);
 const shown = limit ? all.slice(0, limit) : all;
 const cut = shown.length < all.length;
@@ -40,7 +42,7 @@ const link = "text-brand underline hover:text-brand-strong";
         ))}
       </ul>
     ) : (
-      <p class={className}>
+      <p class:list={[className, paragraphClass]}>
         {items[0].label && <strong class="font-semibold text-ink">{items[0].label}</strong>}
         {items[0].parts.map((p) => (p.href ? <a href={p.href} target="_blank" rel="noopener" class={link}>{p.text}</a> : p.text))}
       </p>

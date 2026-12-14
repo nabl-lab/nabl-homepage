@@ -1,9 +1,16 @@
 ---
-// 구성원 카드. 사진은 person-photo.astro 가 담당 (220px 상자 안에 잘리지 않게, 없으면 실루엣).
+// 구성원 카드 (랩 연구원 목록). 순서는 상세 페이지와 같다 (2026-12-14):
+//   사진 → 1. 이름 · 직책 → 2. 연구 주제(한 줄) → 3. 연구 분야 N·A·B·L 칩 → 4. 주요 연구(개조식, 앞 3줄)
+// 값이 빈 줄은 통째로 숨긴다. 전체 내용은 상세 페이지에서 본다.
+// 사진은 person-photo.astro (220px 상자 안에 잘리지 않게, 없으면 실루엣).
 // 이메일은 보여 주지 않는다 — 연구원 이메일은 개인정보라 데이터에 아예 없다(Member.publicEmail).
 import PersonPhoto from "./person-photo.astro";
+import BulletText from "./bullet-text.astro";
 import { localizedText, memberDetailIds, type Member } from "../lib/content";
-import { withLocale, type Locale } from "../i18n/utils";
+import { positionLine, sortedAreas } from "../lib/person";
+import { cleanNotionText } from "../lib/bullets";
+import { areaColor } from "../lib/about-areas";
+import { optionLabel, withLocale, type Locale } from "../i18n/utils";
 
 interface Props {
   member: Member;
@@ -13,11 +20,17 @@ interface Props {
 const { member, lang } = Astro.props;
 
 const name = localizedText(member, "name", lang) ?? member.id;
-const topic = localizedText(member, "researchTopic", lang);
-// 연구 설명(2~3문장). 카드에서는 길이가 들쭉날쭉하면 격자가 어긋나므로 3줄에서 자른다.
-// 전체 문장은 상세 페이지에서 본다.
-// 글자 크기는 연구 주제와 같게 두고(text-sm) **색만** 연하게 해서 위계를 준다.
-const description = localizedText(member, "researchDescription", lang);
+const position = positionLine(
+  localizedText(member, "positionTitle", lang),
+  optionLabel("memberPosition", member.position, lang),
+);
+const rawTopic = localizedText(member, "researchTopic", lang);
+const topic = rawTopic ? cleanNotionText(rawTopic).replace(/\s*\n\s*/g, " ").trim() : "";
+// 연구 분야 칩 — Code(N·A·B·L)가 있는 분야만. 마우스를 올리면 분야 이름이 보인다.
+const chips = sortedAreas(member.researchAreas)
+  .filter((a) => a.code.trim())
+  .map((a) => ({ code: a.code.trim(), title: localizedText(a, "title", lang) ?? "", color: areaColor(a.code) }));
+const duties = localizedText(member, "researchDescription", lang);
 ---
 
 <article class="flex flex-col">
@@ -26,23 +39,30 @@ const description = localizedText(member, "researchDescription", lang);
     {
       /* 상세 페이지가 실제로 생성된 사람만 링크한다 (content.ts 의 memberDetailIds). */
       memberDetailIds.has(member.id) ? (
-        <a
-          href={withLocale(lang, `/members/${member.slug}`)}
-          class="hover:text-brand hover:underline"
-        >
+        <a href={withLocale(lang, `/members/${member.slug}`)} class="hover:text-brand hover:underline">
           {name}
         </a>
       ) : (
         name
       )
     }
+    {position && <span class="text-sm font-normal text-ink-muted"> · {position}</span>}
   </h3>
-  {topic && <p class="mt-1 text-sm text-ink-muted">{topic}</p>}
+  {topic && <p class="mt-1 text-sm font-medium text-ink">{topic}</p>}
   {
-    description && (
-      <p class="mt-1 line-clamp-3 text-sm leading-relaxed text-ink-subtle">
-        {description}
-      </p>
+    chips.length > 0 && (
+      <ul class="mt-2 flex flex-wrap gap-1.5" aria-label={chips.map((c) => c.title).join(", ")}>
+        {chips.map((c) => (
+          <li
+            title={c.title}
+            class="inline-flex h-6 min-w-6 items-center justify-center rounded border px-1.5 text-xs font-bold"
+            style={`color:${c.color};border-color:${c.color}`}
+          >
+            {c.code}
+          </li>
+        ))}
+      </ul>
     )
   }
+  {duties && <BulletText text={duties} limit={3} paragraphClass="line-clamp-3" class="mt-2 text-sm leading-relaxed text-ink-subtle" />}
 </article>

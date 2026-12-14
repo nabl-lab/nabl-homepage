@@ -1,0 +1,49 @@
+---
+// 인물 본문의 연구 블록 3개 — 책임교수(/members/pi)와 구성원 상세(/members/<slug>)가 **같이** 쓴다.
+//   1. 연구 주제            : `연구 주제` / `_ko` 한 줄
+//   2. 연구 분야            : `연구 분야 (Research)` 관계 → 카드 (research-areas.astro, N·A·B·L 기호 포함)
+//   3. 주요 연구·담당 업무  : `연구 설명` / `_ko` 를 줄바꿈 기준 목록 (bullet-text.astro).
+//                            줄바꿈 없는 기존 문단은 문단 하나로 그대로 나온다.
+// 이름·직책은 사이드바(identity.astro)에 있다. 값이 빈 블록은 제목까지 통째로 숨긴다.
+// 구분선 틀은 section-block.astro — 래퍼 없이 섹션을 그대로 내보내야 first: 규칙이 맞는다.
+import SectionBlock from "./section-block.astro";
+import ResearchAreas from "./research-areas.astro";
+import BulletText from "../bullet-text.astro";
+import { localizedText, type Member } from "../../lib/content";
+import { cleanNotionText } from "../../lib/bullets";
+import { collectionLabel } from "../../config/collections";
+import { useTranslations, type Locale } from "../../i18n/utils";
+
+interface Props {
+  member: Member;
+  lang: Locale;
+}
+
+const { member, lang } = Astro.props;
+const t = useTranslations(lang);
+const rawTopic = localizedText(member, "researchTopic", lang);
+const topic = rawTopic ? cleanNotionText(rawTopic).replace(/\s*\n\s*/g, " ").trim() : "";
+const duties = localizedText(member, "researchDescription", lang);
+---
+
+{
+  topic && (
+    <SectionBlock title={t("person.topicTitle")}>
+      <p class="max-w-3xl text-xl font-semibold leading-snug text-ink">{topic}</p>
+    </SectionBlock>
+  )
+}
+{
+  member.researchAreas.length > 0 && (
+    <SectionBlock title={collectionLabel("research", lang)} id="areas">
+      <ResearchAreas areas={member.researchAreas} lang={lang} />
+    </SectionBlock>
+  )
+}
+{
+  duties && (
+    <SectionBlock title={t("person.dutiesTitle")}>
+      <BulletText text={duties} class="max-w-3xl leading-relaxed text-ink-muted" />
+    </SectionBlock>
+  )
+}
