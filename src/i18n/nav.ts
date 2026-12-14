@@ -30,7 +30,17 @@ export interface NavNode {
 
 export const NAV: NavNode[] = [
   { key: "nav.home", path: "" },
-  { key: "nav.about", path: "/about" },
+  {
+    // 연구실 소개 = 소개 · 오시는 길 · (관련 기관). 2026-12-14 '연락처' 단독 메뉴를 여기로 합쳤다.
+    // 오시는 길은 경로 /contact 를 그대로 쓴다 (리다이렉트 불필요). 상위 path 는 활성 표시용.
+    key: "nav.about",
+    path: "/about",
+    children: [
+      // exact: /about/related 에서 '연구실 소개' 하위 항목까지 강조되지 않게.
+      { key: "nav.about.lab", path: "/about", exact: true },
+      { key: "nav.directions", path: "/contact" },
+    ],
+  },
   {
     // 상위 메뉴 이름은 Notion DB 이름(collections.ts)이 아니라 ui 사전 nav.members 한 곳에서
     // 관리한다 — 이름이 바뀌어도 사전 두 줄만 고치면 된다. URL(/members)은 그대로.
@@ -64,7 +74,6 @@ export const NAV: NavNode[] = [
     ],
   },
   { collection: "news", path: "/news" },
-  { key: "nav.contact", path: "/contact" },
 ];
 
 /**

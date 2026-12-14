@@ -59,8 +59,8 @@ const koPages = {
   "pi.activities": "대외 활동",
 
   // Contact
-  "contact.title": "연락처",
-  "contact.lede": "연락 방법과 찾아오는 길입니다.",
+  "contact.title": "오시는 길",
+  "contact.lede": "연구실 위치와 찾아오는 길입니다.",
   "contact.locationTitle": "위치",
   "contact.address": "(30019) 세종특별자치시 세종로 2511 고려대학교 세종캠퍼스",
   "contact.mapTitle": "지도: 고려대학교 세종캠퍼스 산학협력관",

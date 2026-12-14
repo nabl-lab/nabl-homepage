@@ -62,8 +62,8 @@ const enPages = {
   "pi.activities": "Professional activities",
 
   // Contact
-  "contact.title": "Contact",
-  "contact.lede": "How to reach us and how to find the lab.",
+  "contact.title": "Directions",
+  "contact.lede": "Where the lab is and how to get here.",
   "contact.locationTitle": "Location",
   "contact.address": "Korea University Sejong Campus, 2511 Sejong-ro, Sejong 30019, Republic of Korea",
   "contact.mapTitle": "Map: Industry-University Cooperation Building, Korea University Sejong Campus",

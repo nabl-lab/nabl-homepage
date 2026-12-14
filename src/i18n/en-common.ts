@@ -21,7 +21,8 @@ const enCommon = {
   "nav.achievements": "Achievements",
   "nav.achievements.etc": "Etc.",
   "nav.resources": "Resources",
-  "nav.contact": "Contact",
+  "nav.about.lab": "About the Lab",
+  "nav.directions": "Directions",
 
   // 접근성
   "a11y.skipToContent": "Skip to main content",
