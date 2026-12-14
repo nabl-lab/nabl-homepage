@@ -535,14 +535,16 @@ id→행 맵(`RelationIndex.research`)을 만들고 조인합니다. 구성원 �
 생성 조건과 같은 함수(`hasDetailPage` / `themeDetailPages`)를 쓰므로, 공개했는데 404 가
 나가는 일이 없습니다.
 
-**빌드 경고 3종** (`notion/validate.ts` 의 `checkMemberResearchAreas`, 전부 경고이고
+**빌드 경고 2종** (`notion/validate-rows.ts` 의 `checkMemberResearchAreas`, 전부 경고이고
 빌드를 멈추지 않습니다. `tests/member-research-areas.test.ts` 가 지킵니다)
 
 | 경고 | 조치 |
 | --- | --- |
-| 공개 구성원인데 관계가 비어 있음 | Notion 에서 `연구 분야 (Research)` 를 연결 |
 | 관계가 `Category=Scope` 행을 가리킴 | 구성원에게는 `Theme` 행만 연결 |
 | 관계 대상 행에 Slug 없음 | Research 행의 `Slug` 를 채움 (없으면 이름만 표시) |
+
+**관계가 비어 있는 것은 정상입니다**(2026-12-14). N·A·B·L 어디에도 속하지 않는 연구원이 있어 경고하지
+않고, 화면은 목록 카드의 칩 줄과 상세 페이지의 「연구 분야」 블록을 제목까지 통째로 숨깁니다.
 
 ### 값을 그대로 쓰지 않고 계산하는 것들
 

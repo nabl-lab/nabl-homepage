@@ -1,5 +1,6 @@
 /**
- * 구성원 연구 분야 검증 단위 테스트 — 경고 3종이 제대로 나는지.
+ * 구성원 연구 분야 검증 단위 테스트 — 경고 2종(Scope 연결·Slug 없음)이 제대로 나는지.
+ * 관계가 비어 있는 것은 정상이라 경고하지 않는다 (2026-12-14).
  *
  * 실제 Notion 데이터는 지금 전부 정상이라(공개 구성원 11명 모두 Theme 행 1개 이상,
  * Slug 전부 있음) 빌드 로그만으로는 경고 동작을 확인할 수 없다. 그래서 여기서 검증한다.
@@ -35,12 +36,9 @@ test("정상 데이터면 경고가 없다", () => {
   assert.deepEqual(warnings, []);
 });
 
-test("연구 분야가 비면 경고한다 (이름을 모아 한 줄로)", () => {
+test("연구 분야가 비어 있어도 경고하지 않는다 (N·A·B·L 밖의 연구원)", () => {
   checkMemberResearchAreas([member("홍길동", []), member("김철수", [])]);
-  assert.equal(warnings.length, 1);
-  assert.match(warnings[0], /연구 분야가 연결되지 않은 공개 구성원 2명/);
-  assert.match(warnings[0], /홍길동, 김철수/);
-  assert.match(warnings[0], /연구 분야 \(Research\)/);
+  assert.deepEqual(warnings, []);
 });
 
 test("Scope 행이 연결되면 경고한다", () => {
@@ -92,7 +90,7 @@ test("여러 분야 중 문제 있는 것만 지적한다", () => {
 });
 
 test("이름이 비면 '(이름 없음)' 으로 찍는다", () => {
-  checkMemberResearchAreas([{ name: "", name_ko: "", researchAreas: [] }]);
+  checkMemberResearchAreas([{ name: "", name_ko: "", researchAreas: [area({ slug: "" })] }]);
   assert.match(warnings[0], /\(이름 없음\)/);
 });
 
