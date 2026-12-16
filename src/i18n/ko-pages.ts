@@ -13,7 +13,7 @@ const koPages = {
   "home.stats.patents": "특허",
   "home.stats.researchers": "연구원",
   "home.news.title": "최신 소식",
-  "home.contact.title": "연락처",
+  "home.contact.title": "오시는 길",
 
   // About
   "about.title": "연구실 소개",
@@ -79,10 +79,11 @@ const koPages = {
   "contact.notePrefix": "교통편 정보는 바뀔 수 있습니다. 출발 전 ",
   "contact.noteLink": "고려대학교 세종캠퍼스 오시는 길",
   "contact.noteSuffix": "에서 확인해 주세요.",
-  // 홈 연락처 요약(home/contact-summary)이 쓰는 주소 두 줄
-  "contact.addressLine1": "산학협력관 301, 320, 321호",
-  "contact.addressLine2": "30019 세종특별자치시 세종로 2511 고려대학교 세종캠퍼스",
-  "contact.emailValue": "nabl.webmaster@gmail.com",
+  // 홈 하단 「오시는 길」 요약 (home/contact-summary) — 세 줄 + 자세히 링크
+  "home.contact.line1": "고려대학교 세종캠퍼스 산학협력관(38동) 3층 301·320·321호",
+  "home.contact.line2": "(30019) 세종특별자치시 세종로 2511",
+  "home.contact.line3": "KTX·SRT 오송역 하차 → 조치원역 환승",
+  "home.contact.more": "오시는 길 자세히",
 
   // Research
   "research.lede": "연구 과제입니다. 연구 범위와 분야는 연구실 소개, 논문은 연구성과에 있습니다.",

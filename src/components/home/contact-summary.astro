@@ -1,6 +1,6 @@
 ---
-// 홈 - 연락처 요약: 주소(위치) + 「오시는 길」 링크(/contact#getting-here).
-// 이메일은 두지 않는다 (2026-12-10, 스팸 수집 방지 — 푸터의 webmaster 메일은 별개).
+// 홈 하단 「오시는 길」 요약 (2026-12-16): 위치 두 줄 + 교통 한 줄 + 「오시는 길 자세히 →」(/contact#getting-here).
+// 이메일은 두지 않는다 (스팸 수집 방지). 자세한 교통편은 /contact 의 Notion 문구에 있다.
 import Section from "../section.astro";
 import { useTranslations, withLocale, type Locale } from "../../i18n/utils";
 
@@ -13,13 +13,13 @@ const t = useTranslations(lang);
 ---
 
 <Section id="contact" title={t("home.contact.title")} muted>
-  <p class="text-sm font-semibold text-ink">{t("common.address")}</p>
-  <p class="mt-1 text-sm text-ink-muted">{t("contact.addressLine1")}</p>
-  <p class="text-sm text-ink-muted">{t("contact.addressLine2")}</p>
+  <p class="text-sm leading-relaxed text-ink">{t("home.contact.line1")}</p>
+  <p class="text-sm leading-relaxed text-ink-muted">{t("home.contact.line2")}</p>
+  <p class="mt-2 text-sm leading-relaxed text-ink-muted">{t("home.contact.line3")}</p>
   <a
     href={withLocale(lang, "/contact#getting-here")}
     class="mt-4 inline-block text-sm font-medium text-brand hover:underline"
   >
-    {t("contact.gettingHereTitle")} →
+    {t("home.contact.more")} →
   </a>
 </Section>

@@ -41,7 +41,6 @@ const enCommon = {
   "common.readMore": "Read more",
   "common.viewAll": "View all",
   "common.email": "Email",
-  "common.address": "Address",
   "common.backToList": "Back to the list",
   "common.viewPaper": "View paper",
   "common.empty": "Nothing has been added here yet.",

@@ -16,7 +16,7 @@ const enPages = {
   "home.stats.patents": "Patents",
   "home.stats.researchers": "Researchers",
   "home.news.title": "Latest news",
-  "home.contact.title": "Contact",
+  "home.contact.title": "Directions",
 
   // About
   "about.title": "About",
@@ -82,12 +82,11 @@ const enPages = {
   "contact.notePrefix": "Transport information may change. Before you travel, please check ",
   "contact.noteLink": "Korea University Sejong Campus directions",
   "contact.noteSuffix": ".",
-  // 홈 연락처 요약(home/contact-summary)이 쓰는 주소 두 줄
-  "contact.addressLine1":
-    "Industry–University Cooperation Bldg., Rooms 301, 320, 321",
-  "contact.addressLine2":
-    "Korea University Sejong Campus, 2511 Sejong-ro, Sejong 30019, Republic of Korea",
-  "contact.emailValue": "nabl.webmaster@gmail.com",
+  // 홈 하단 「오시는 길」 요약 (home/contact-summary) — 세 줄 + 자세히 링크
+  "home.contact.line1": "Rooms 301, 320, 321, 3F, Industry-University Cooperation Bldg. (Bldg. 38)",
+  "home.contact.line2": "Korea University Sejong Campus, 2511 Sejong-ro, Sejong 30019, Korea",
+  "home.contact.line3": "Get off at Osong Station (KTX/SRT) → transfer at Jochiwon Station",
+  "home.contact.more": "Full directions",
 
   // Research
   "research.lede": "Our research projects. Scope and areas are on the About page; publications are under Achievements.",

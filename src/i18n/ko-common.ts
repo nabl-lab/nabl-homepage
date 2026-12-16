@@ -39,7 +39,6 @@ const koCommon = {
   "common.readMore": "자세히 보기",
   "common.viewAll": "전체 보기",
   "common.email": "이메일",
-  "common.address": "주소",
   "common.backToList": "목록으로 돌아가기",
   "common.viewPaper": "논문 보기",
   "common.empty": "아직 등록된 항목이 없습니다.",
